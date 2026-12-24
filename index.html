@@ -288,30 +288,86 @@
     }
 
     .trust-card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      background: #fffdf9;
+      border: 1px solid #e2d6c1;
+      border-top: 4px solid #9f7d43;
+      border-radius: 12px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 8px 22px rgba(92, 68, 32, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-card::after {
+      content: attr(data-num);
+      position: absolute;
+      top: 6px;
+      right: 16px;
+      font-family: "Hahmlet", serif;
+      font-size: 4.1rem;
+      line-height: 1;
+      font-weight: 500;
+      color: #efe7d9;
+      pointer-events: none;
+      user-select: none;
     }
 
     .trust-num {
+      position: relative;
+      z-index: 1;
       font-family: "Hahmlet", serif;
       font-size: 0.88rem;
-      color: var(--gold);
+      letter-spacing: 0.02em;
+      color: #94743f;
       font-weight: 600;
-      margin-bottom: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .trust-num::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 1.5px;
+      background: #bfa068;
+      margin-top: 8px;
     }
 
     .trust-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      font-family: "Hahmlet", serif;
+      font-size: 1.18rem;
       font-weight: 600;
+      color: #1c1610;
     }
 
     .trust-card p {
+      position: relative;
+      z-index: 1;
       margin: 0;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #4d453b;
+      word-break: keep-all;
+    }
+
+    .trust-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: #f3ebdb;
+      border: 1px solid #c9ab73;
+      color: #6b4f1f;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.45;
       word-break: keep-all;
     }
 
@@ -1193,24 +1249,25 @@
   <section id="about" class="section-soft">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">PHILOSOPHY</span>
+        <span class="eyebrow">나래의전의 마음</span>
         <h2>나래의전이 지키는 세 가지 약속</h2>
         <p style="color: #7d5e2a; font-weight: 600; font-size: 1.06rem; margin-bottom: 6px;">“슬픈 이별보다는, 아름다운 이별.”</p>
         <p>불필요한 선납금 없이, 꼭 필요한 의전만 투명하게 준비합니다.</p>
       </div>
       <div class="trust-grid">
-        <div class="trust-card">
-          <div class="trust-num">01 · POST-PAID</div>
+        <div class="trust-card" data-num="01">
+          <div class="trust-num">01 · 100% 후불제</div>
           <h3>가입비 · 선납금 0원</h3>
           <p>매달 내는 납입금 부담 없이, 장례 발생 시 실제로 이용한 서비스만 확인 후 정산합니다.</p>
         </div>
-        <div class="trust-card">
-          <div class="trust-num">02 · TRANSPARENCY</div>
+        <div class="trust-card" data-num="02">
+          <div class="trust-num">02 · 투명한 정찰제</div>
           <h3>투명한 정찰제 구성</h3>
-          <p>현장에서 추가 비용을 강요하지 않습니다. 계약 전 모든 품목과 금액을 명확히 안내합니다.<br /><strong style="color: var(--gold-dark); display: inline-block; margin-top: 6px;">쓰지 않은 장례용품(수의, 리무진, 버스, 도우미) 100% 페이백</strong></p>
+          <p>현장에서 추가 비용을 강요하지 않습니다. 계약 전 모든 품목과 금액을 명확히 안내합니다.</p>
+          <span class="trust-badge">쓰지 않은 장례용품(수의·리무진·버스·도우미) 100% 페이백</span>
         </div>
-        <div class="trust-card">
-          <div class="trust-num">03 · 24H CARE</div>
+        <div class="trust-card" data-num="03">
+          <div class="trust-num">03 · 처음부터 끝까지</div>
           <h3>국가공인 장례지도사 전담</h3>
           <p>전국 어디서나 24시간 즉시 출동하여 입실부터 발인, 행정 절차까지 1:1로 함께합니다.</p>
         </div>
