@@ -854,10 +854,12 @@
       max-height: 68vh;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pan-y pinch-zoom;
+      touch-action: pan-x pan-y;
       border-radius: 12px;
       background: #0b0b0b;
       text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     #processModalImg {
@@ -869,6 +871,18 @@
       border-radius: 12px;
       cursor: zoom-in;
       transition: width 0.18s ease;
+      -webkit-user-drag: none;
+    }
+
+    #processModalImg.pinching {
+      transition: none;
+    }
+
+    .process-gesture-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 8px;
     }
 
     #processModalImg.zoomed {
@@ -1427,6 +1441,7 @@
       <div id="processImgViewport" class="process-img-viewport">
         <img id="processModalImg" src="" alt="" onclick="toggleProcessZoom()" />
       </div>
+      <div class="process-gesture-hint">옆으로 밀어 넘기기 · 두 손가락으로 확대/축소</div>
       <div class="process-modal-nav">
         <button type="button" class="process-modal-btn" onclick="stepProcessModal(-1)">← 이전</button>
         <span id="processModalCount" class="process-modal-count">1 / 4</span>
@@ -1705,7 +1720,7 @@
     }
 
     function changeProcessZoom(delta) {
-      currentProcessZoom = Math.min(3, Math.max(1, Math.round((currentProcessZoom + delta) * 10) / 10));
+      currentProcessZoom = Math.min(3.5, Math.max(1, Math.round((currentProcessZoom + delta) * 10) / 10));
       applyProcessZoom();
     }
 
@@ -1768,6 +1783,76 @@
         if (e.key === "ArrowLeft") stepProcessModal(-1);
       }
     });
+
+    // Touch pinch-to-zoom & horizontal swipe inside processModal
+    (function initProcessGestures() {
+      const vp = document.getElementById("processImgViewport");
+      const img = document.getElementById("processModalImg");
+      if (!vp || !img) return;
+
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let isPinching = false;
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+      let lastPinchEnd = 0;
+
+      function touchDist(t1, t2) {
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      vp.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          isPinching = true;
+          swipeActive = false;
+          pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+          pinchStartZoom = currentProcessZoom;
+          img.classList.add("pinching");
+        } else if (e.touches.length === 1 && currentProcessZoom <= 1.02) {
+          swipeActive = true;
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+        } else {
+          swipeActive = false;
+        }
+      }, { passive: true });
+
+      vp.addEventListener("touchmove", (e) => {
+        if (isPinching && e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const dist = touchDist(e.touches[0], e.touches[1]);
+          const next = Math.min(3.5, Math.max(1, pinchStartZoom * (dist / pinchStartDist)));
+          currentProcessZoom = Math.round(next * 100) / 100;
+          applyProcessZoom();
+        }
+      }, { passive: false });
+
+      vp.addEventListener("touchend", (e) => {
+        if (isPinching && e.touches.length < 2) {
+          isPinching = false;
+          lastPinchEnd = Date.now();
+          img.classList.remove("pinching");
+          return;
+        }
+        if (swipeActive && e.changedTouches.length === 1 && Date.now() - lastPinchEnd > 200) {
+          const dx = e.changedTouches[0].clientX - swipeStartX;
+          const dy = e.changedTouches[0].clientY - swipeStartY;
+          if (currentProcessZoom <= 1.02 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            stepProcessModal(dx < 0 ? 1 : -1);
+          }
+        }
+        swipeActive = false;
+      }, { passive: true });
+
+      vp.addEventListener("touchcancel", () => {
+        isPinching = false;
+        swipeActive = false;
+        img.classList.remove("pinching");
+      }, { passive: true });
+    })();
 
     function selectProductForConsult() {
       const p = PRODUCTS[currentIdx];
