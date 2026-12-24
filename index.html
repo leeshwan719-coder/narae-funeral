@@ -737,6 +737,142 @@
       word-break: keep-all;
     }
 
+    /* Process Guide Gallery */
+    .process-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .process-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+    }
+
+    .process-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(158, 130, 84, 0.55);
+      box-shadow: 0 16px 36px rgba(17, 17, 17, 0.12);
+    }
+
+    .process-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .process-card-cap {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border-top: 1px solid rgba(17, 17, 17, 0.06);
+    }
+
+    .process-card-cap strong {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .process-card-cap span {
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #processModal .modal-sheet {
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      background: #141414;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #processModal .modal-top {
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    #processModal .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    #processModalImg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .process-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .process-modal-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .process-modal-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .process-modal-count {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.80);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .process-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .process-card {
+        border-radius: 14px;
+      }
+      .process-card-cap {
+        padding: 10px 10px;
+      }
+      .process-card-cap strong {
+        font-size: 0.84rem;
+      }
+      .process-card-cap span {
+        font-size: 0.72rem;
+      }
+    }
+
     /* FAQ Banner Card */
     .faq-banner-card {
       position: relative;
@@ -1056,29 +1192,37 @@
       <div class="section-head">
         <span class="eyebrow">SERVICE PROCESS</span>
         <h2>24시간 장례 진행 절차</h2>
-        <p>전화 한 통이면 장례식장 연계부터 발인까지 나래의전이 직접 안내합니다.</p>
+        <p>카드를 누르시면 안내 이미지를 크게 보실 수 있습니다.</p>
       </div>
-      <div class="process-list">
-        <div class="step-box">
-          <div class="step-tag">STEP 01</div>
-          <h3>24시간 접수 · 즉시 출동</h3>
-          <p>긴급 연락 즉시 전담 장례지도사가 배정되어 장례식장 섭외와 이송을 돕습니다.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-tag">STEP 02</div>
-          <h3>빈소 차림 · 1일~2일차</h3>
-          <p>종교와 가풍에 맞춰 빈소를 준비하고, 정성스러운 염습과 입관을 진행합니다.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-tag">STEP 03</div>
-          <h3>발인 · 화장장 및 장지</h3>
-          <p>운구 차량 배차부터 화장장 예약, 봉안당·수목장 등 장지 안치까지 동행합니다.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-tag">STEP 04</div>
-          <h3>투명한 후불 정산</h3>
-          <p>모든 일정을 마친 뒤 계약 내용 그대로 확인하고 정직하게 정산합니다.</p>
-        </div>
+      <div class="process-gallery">
+        <button type="button" class="process-card" onclick="openProcessModal(0)">
+          <img src="process-overview.jpg" alt="장례 진행 절차 전체 안내 (01 접수~07 장지 이동)" loading="lazy" />
+          <div class="process-card-cap">
+            <strong>전체 진행 절차</strong>
+            <span>크게 보기 +</span>
+          </div>
+        </button>
+        <button type="button" class="process-card" onclick="openProcessModal(1)">
+          <img src="process-day1.jpg" alt="1일차 장례 진행 안내 (빈소차림·상복)" loading="lazy" />
+          <div class="process-card-cap">
+            <strong>1일차 안내</strong>
+            <span>크게 보기 +</span>
+          </div>
+        </button>
+        <button type="button" class="process-card" onclick="openProcessModal(2)">
+          <img src="process-day2.jpg" alt="2일차 장례 진행 안내 (소렴·대렴·입관·제사)" loading="lazy" />
+          <div class="process-card-cap">
+            <strong>2일차 안내</strong>
+            <span>크게 보기 +</span>
+          </div>
+        </button>
+        <button type="button" class="process-card" onclick="openProcessModal(3)">
+          <img src="process-day3.jpg" alt="3일차 장례 진행 안내 (리무진·버스·도우미)" loading="lazy" />
+          <div class="process-card-cap">
+            <strong>3일차 안내</strong>
+            <span>크게 보기 +</span>
+          </div>
+        </button>
       </div>
     </div>
   </section>
@@ -1210,6 +1354,25 @@
         <p style="margin:0 0 10px;"><strong style="color:var(--ink);">2. 수집 및 이용 목적</strong><br />24시간 장례 상담, 후불제 상조 상품 안내 및 긴급 의전 출동 접수</p>
         <p style="margin:0 0 10px;"><strong style="color:var(--ink);">3. 보유 및 이용 기간</strong><br />상담 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간까지 보관 후 지체 없이 파기)</p>
         <p style="margin:0;"><strong style="color:var(--ink);">4. 개인정보 보호책임자</strong><br />나래의전 대표 이성환 · 1661-7424 · leeshwan7@naver.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Guide Image Modal -->
+  <div id="processModal" class="modal-backdrop" onclick="closeProcessModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <div class="product-tier" style="color:var(--gold);">SERVICE PROCESS</div>
+          <h3 id="processModalTitle" class="product-title" style="margin:0;color:#fff;font-size:1.15rem;"></h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeProcessModal()" aria-label="닫기">✕</button>
+      </div>
+      <img id="processModalImg" src="" alt="" />
+      <div class="process-modal-nav">
+        <button type="button" class="process-modal-btn" onclick="stepProcessModal(-1)">← 이전</button>
+        <span id="processModalCount" class="process-modal-count">1 / 4</span>
+        <button type="button" class="process-modal-btn" onclick="stepProcessModal(1)">다음 →</button>
       </div>
     </div>
   </div>
@@ -1466,6 +1629,38 @@
       document.getElementById("faqModal").classList.add("open");
     }
 
+    const PROCESS_SLIDES = [
+      { title: "장례 진행 절차 (전체)", src: "process-overview.jpg", alt: "장례 진행 절차 전체 안내" },
+      { title: "1일차 · 빈소차림 · 상복", src: "process-day1.jpg", alt: "1일차 장례 진행 안내" },
+      { title: "2일차 · 입관 · 제사", src: "process-day2.jpg", alt: "2일차 장례 진행 안내" },
+      { title: "3일차 · 차량 · 도우미", src: "process-day3.jpg", alt: "3일차 장례 진행 안내" }
+    ];
+    let currentProcessIdx = 0;
+
+    function renderProcessModal() {
+      const s = PROCESS_SLIDES[currentProcessIdx];
+      document.getElementById("processModalTitle").textContent = s.title;
+      const img = document.getElementById("processModalImg");
+      img.src = s.src;
+      img.alt = s.alt;
+      document.getElementById("processModalCount").textContent = `${currentProcessIdx + 1} / ${PROCESS_SLIDES.length}`;
+    }
+
+    function openProcessModal(idx) {
+      currentProcessIdx = idx;
+      renderProcessModal();
+      document.getElementById("processModal").classList.add("open");
+    }
+
+    function stepProcessModal(delta) {
+      currentProcessIdx = (currentProcessIdx + delta + PROCESS_SLIDES.length) % PROCESS_SLIDES.length;
+      renderProcessModal();
+    }
+
+    function closeProcessModal() {
+      document.getElementById("processModal").classList.remove("open");
+    }
+
     function closeFaqModal() {
       document.getElementById("faqModal").classList.remove("open");
     }
@@ -1475,6 +1670,10 @@
         closeModal();
         closePrivacyModal();
         closeFaqModal();
+        closeProcessModal();
+      } else if (document.getElementById("processModal").classList.contains("open")) {
+        if (e.key === "ArrowRight") stepProcessModal(1);
+        if (e.key === "ArrowLeft") stepProcessModal(-1);
       }
     });
 
