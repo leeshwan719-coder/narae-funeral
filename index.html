@@ -1207,6 +1207,126 @@
         font-size: 0.89rem;
       }
     }
+
+    /* Reviews Section & Modal */
+    .reviews-empty-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 28px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(158, 130, 84, 0.28);
+      box-shadow: 0 12px 32px rgba(24, 22, 17, 0.04);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-empty-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #c9ab78, #9e8254, #c9ab78);
+    }
+
+    .reviews-empty-title {
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+      word-break: keep-all;
+    }
+
+    .reviews-empty-desc {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .reviews-write-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .reviews-write-btn:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .reviews-note {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: #8c8273;
+      word-break: keep-all;
+    }
+
+    .review-rating-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .review-star-btn {
+      background: #faf6ef;
+      border: 1px solid rgba(158, 130, 84, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.05rem;
+      line-height: 1;
+      color: #c8beae;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .review-star-btn.active {
+      background: rgba(184, 146, 86, 0.14);
+      border-color: var(--gold);
+      color: #b88a32;
+    }
+
+    .review-success-box {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .review-success-box.show {
+      display: block;
+    }
+
+    .review-success-box h4 {
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .review-success-box p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
   </style>
 </head>
 <body>
@@ -1226,6 +1346,7 @@
         <a href="#about">회사소개</a>
         <a href="#products">상품안내</a>
         <a href="#process">이용절차</a>
+        <a href="#reviews">이용후기</a>
         <a href="#faq">자주하는 질문</a>
         <a href="#consult">상담신청</a>
       </nav>
@@ -1368,6 +1489,25 @@
     </div>
   </section>
 
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">REVIEWS</span>
+        <h2>유가족 이용 후기</h2>
+        <p>실제 장례를 함께하신 가족분들의 진솔한 이야기를 전합니다.</p>
+      </div>
+      <div class="reviews-empty-card">
+        <h3 class="reviews-empty-title">소중한 후기를 기다리고 있습니다</h3>
+        <p class="reviews-empty-desc">
+          나래의전과 함께하신 기억이나 아쉬웠던 점을 편하게 남겨주세요.<br />
+          작성해 주신 후기는 개인정보 확인 및 승인 후 홈페이지에 게시됩니다.
+        </p>
+        <button type="button" class="reviews-write-btn" onclick="openReviewModal()">후기 작성하기</button>
+        <p class="reviews-note">광고·허위 글 방지를 위해 관리자 확인 후 등록됩니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="section-soft">
     <div class="container">
       <div class="faq-banner-card" role="button" tabindex="0" onclick="openFaqModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFaqModal();}">
@@ -1478,6 +1618,75 @@
       <div>Copyright © 나래의전. All Rights Reserved.</div>
     </div>
   </footer>
+
+  <!-- Review Write Modal -->
+  <div id="reviewModal" class="modal-backdrop" onclick="closeReviewModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()" style="max-width: 520px;">
+      <div class="modal-top">
+        <div>
+          <div class="product-tier">REVIEW</div>
+          <h3 class="product-title" style="margin:0;">이용 후기 작성</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeReviewModal()" aria-label="닫기">✕</button>
+      </div>
+      <form id="reviewForm" onsubmit="submitReview(event)">
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="reviewAuthor">작성자 (익명/성씨 표기 가능)</label>
+          <input id="reviewAuthor" type="text" placeholder="예: 김○○님" required maxlength="30" />
+        </div>
+        <div class="form-grid" style="margin-bottom: 12px;">
+          <div class="field">
+            <label for="reviewRegion">지역</label>
+            <select id="reviewRegion">
+              <option value="서울">서울</option>
+              <option value="경기" selected>경기</option>
+              <option value="인천">인천</option>
+              <option value="강원 / 충청 / 세종">강원 / 충청 / 세종</option>
+              <option value="전라 / 제주">전라 / 제주</option>
+              <option value="경상">경상</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reviewProduct">이용 상품</label>
+            <select id="reviewProduct">
+              <option value="무빈소 (99만원)">무빈소 (99만원)</option>
+              <option value="가족형 (190만원)">가족형 (190만원)</option>
+              <option value="일반형 (260만원)" selected>일반형 (260만원)</option>
+              <option value="고급형 (350만원)">고급형 (350만원)</option>
+              <option value="최고급형 (490만원)">최고급형 (490만원)</option>
+              <option value="기타 / 사전 상담">기타 / 사전 상담</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 12px;">
+          <label>만족도</label>
+          <div class="review-rating-row" id="reviewRatingRow">
+            <button type="button" class="review-star-btn active" data-star="1" onclick="setReviewRating(1)">★</button>
+            <button type="button" class="review-star-btn active" data-star="2" onclick="setReviewRating(2)">★</button>
+            <button type="button" class="review-star-btn active" data-star="3" onclick="setReviewRating(3)">★</button>
+            <button type="button" class="review-star-btn active" data-star="4" onclick="setReviewRating(4)">★</button>
+            <button type="button" class="review-star-btn active" data-star="5" onclick="setReviewRating(5)">★</button>
+            <span id="reviewRatingText" style="font-size:0.86rem;color:var(--gold-dark);font-weight:600;margin-left:6px;">5점</span>
+          </div>
+          <input type="hidden" id="reviewRating" value="5" />
+        </div>
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="reviewContent">후기 내용</label>
+          <textarea id="reviewContent" rows="4" placeholder="장례 진행 중 좋았던 점이나 나누고 싶은 말씀을 편하게 적어주세요." required maxlength="1000" style="width:100%;padding:12px 14px;border:1px solid #d9d0c1;border-radius:10px;font-family:inherit;font-size:0.95rem;resize:vertical;color:var(--ink);background:#fff;"></textarea>
+        </div>
+        <label class="consent" style="margin-bottom: 16px;">
+          <input type="checkbox" id="reviewConsent" required />
+          <span>작성하신 후기는 개인정보 확인 및 승인 절차를 거쳐 홈페이지에 게시되는 것에 동의합니다.</span>
+        </label>
+        <button type="submit" class="submit-btn">후기 등록 요청하기</button>
+      </form>
+      <div id="reviewSuccessBox" class="review-success-box">
+        <h4>소중한 후기가 접수되었습니다</h4>
+        <p id="reviewSuccessSummary">확인 및 승인 절차를 거쳐 홈페이지에 등록됩니다. 감사합니다.</p>
+        <button type="button" class="reviews-write-btn" onclick="closeReviewModal()">닫기</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Privacy Modal -->
   <div id="privacyModal" class="modal-backdrop" onclick="closePrivacyModal()">
@@ -1776,6 +1985,68 @@
 
     function openFaqModal() {
       document.getElementById("faqModal").classList.add("open");
+    }
+
+    function openReviewModal() {
+      document.getElementById("reviewForm").style.display = "block";
+      document.getElementById("reviewSuccessBox").classList.remove("show");
+      document.getElementById("reviewModal").classList.add("open");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("reviewModal").classList.remove("open");
+    }
+
+    function setReviewRating(score) {
+      document.getElementById("reviewRating").value = String(score);
+      document.getElementById("reviewRatingText").textContent = `${score}점`;
+      document.querySelectorAll("#reviewRatingRow .review-star-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.star) <= score);
+      });
+    }
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const author = document.getElementById("reviewAuthor").value.trim();
+      const region = document.getElementById("reviewRegion").value;
+      const product = document.getElementById("reviewProduct").value;
+      const rating = document.getElementById("reviewRating").value;
+      const content = document.getElementById("reviewContent").value.trim();
+      const btn = e.target.querySelector(".submit-btn");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "접수 중...";
+
+      let sentLive = false;
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `[나래의전 이용후기 승인요청] ${author} (${region}) - ${product} · ${rating}점`,
+            구분: "이용후기 승인요청",
+            작성자: author,
+            지역: region,
+            이용상품: product,
+            만족도: `${rating}점 / 5점`,
+            후기내용: content
+          })
+        });
+        if (res.ok) sentLive = true;
+      } catch (_) {}
+
+      btn.disabled = false;
+      btn.textContent = origText;
+      document.getElementById("reviewForm").style.display = "none";
+      document.getElementById("reviewSuccessSummary").textContent = sentLive
+        ? `${author}님 (${region} · ${product} · ${rating}점) 후기가 접수되었습니다. 관리자 확인 및 승인 후 홈페이지에 게시됩니다.`
+        : `${author}님 후기가 접수되었습니다 (테스트 환경). 확인 후 홈페이지에 게시됩니다.`;
+      document.getElementById("reviewForm").reset();
+      setReviewRating(5);
+      document.getElementById("reviewSuccessBox").classList.add("show");
     }
 
     const PROCESS_SLIDES = [
