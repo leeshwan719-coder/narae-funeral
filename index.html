@@ -2019,23 +2019,37 @@
 
       let sentLive = false;
       try {
-        const res = await fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `[나래의전 이용후기 승인요청] ${author} (${region}) - ${product} · ${rating}점`,
-            구분: "이용후기 승인요청",
-            작성자: author,
-            지역: region,
-            이용상품: product,
-            만족도: `${rating}점 / 5점`,
-            후기내용: content
+        const [mailRes] = await Promise.allSettled([
+          fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `[나래의전 이용후기 승인요청] ${author} (${region}) - ${product} · ${rating}점`,
+              구분: "이용후기 승인요청",
+              작성자: author,
+              지역: region,
+              이용상품: product,
+              만족도: `${rating}점 / 5점`,
+              후기내용: content
+            })
+          }),
+          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              kind: "review",
+              author,
+              region,
+              product,
+              rating,
+              content
+            })
           })
-        });
-        if (res.ok) sentLive = true;
+        ]);
+        if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
       } catch (_) {}
 
       btn.disabled = false;
@@ -2229,23 +2243,38 @@
 
       let sentLive = false;
       try {
-        const res = await fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `[나래의전 상담신청] ${data.name} (${data.region}) - ${data.product}`,
-            성함: data.name,
-            연락처: data.phone,
-            지역: data.region,
-            문의유형: data.type,
-            관심상품: data.product,
-            상담가능시간: data.time
+        const [mailRes] = await Promise.allSettled([
+          fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `[나래의전 상담신청] ${data.name} (${data.region}) - ${data.product}`,
+              성함: data.name,
+              연락처: data.phone,
+              지역: data.region,
+              문의유형: data.type,
+              관심상품: data.product,
+              상담가능시간: data.time
+            })
+          }),
+          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              kind: "consult",
+              name: data.name,
+              phone: data.phone,
+              region: data.region,
+              product: data.product,
+              consultType: data.type,
+              consultTime: data.time
+            })
           })
-        });
-        if (res.ok) sentLive = true;
+        ]);
+        if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
       } catch (_) {}
 
       btn.disabled = false;
