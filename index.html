@@ -1328,18 +1328,162 @@
       word-break: keep-all;
     }
 
-    /* Major Funeral Halls */
+    /* Major Funeral Halls (collapsible accordion) */
+    #halls {
+      background: #fbf8f1;
+      padding: 30px 18px 46px;
+    }
+
+    .halls-accordion {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid #e2d6c1;
+      border-top: 4px solid #9f7d43;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(92, 68, 32, 0.06);
+      overflow: hidden;
+    }
+
+    .halls-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 19px 24px;
+      font-family: "Hahmlet", "Noto Serif KR", serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #1c1610;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      word-break: keep-all;
+      user-select: none;
+    }
+
+    .halls-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .halls-summary::marker {
+      content: "";
+    }
+
+    .halls-summary:hover .halls-summary-toggle,
+    .halls-summary:focus-visible .halls-summary-toggle {
+      background: #efe4cf;
+    }
+
+    .halls-summary:focus-visible {
+      outline: 2px solid #9f7d43;
+      outline-offset: -2px;
+    }
+
+    .halls-summary-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .halls-summary-arrow {
+      flex-shrink: 0;
+      display: inline-block;
+      color: #9f7d43;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] > .halls-summary .halls-summary-arrow {
+      transform: rotate(90deg);
+    }
+
+    .halls-summary-sub {
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #7a6a54;
+    }
+
+    .halls-summary-toggle {
+      flex-shrink: 0;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7d5e2a;
+      background: #f3ebdb;
+      border: 1px solid #d8c39b;
+      border-radius: 999px;
+      padding: 5px 13px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    details[open] > .halls-summary .halls-summary-toggle .when-closed {
+      display: none;
+    }
+
+    details:not([open]) > .halls-summary .halls-summary-toggle .when-open {
+      display: none;
+    }
+
+    .halls-body {
+      padding: 30px 24px 28px;
+      border-top: 1px solid #e9dfcd;
+    }
+
+    .halls-body .section-head {
+      margin-bottom: 26px;
+    }
+
     .halls-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
-    @media (min-width: 900px) {
-      .halls-grid {
-        grid-template-columns: repeat(3, 1fr);
+    @media (min-width: 700px) {
+      .halls-grid-2,
+      .halls-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .halls-grid-2 {
         gap: 18px;
       }
+      .halls-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .halls-group-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 14px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid #d8c39b;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: #1c1610;
+      letter-spacing: -0.02em;
+    }
+
+    .halls-group-title small {
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #7d5e2a;
+      letter-spacing: 0;
+      white-space: nowrap;
     }
 
     .halls-card {
@@ -1349,6 +1493,12 @@
       border-radius: 12px;
       padding: 24px 20px 22px;
       box-shadow: 0 8px 22px rgba(92, 68, 32, 0.06);
+    }
+
+    .halls-card--district {
+      border-top-width: 3px;
+      padding: 18px 16px 18px;
+      box-shadow: 0 4px 14px rgba(92, 68, 32, 0.05);
     }
 
     .halls-card-head {
@@ -1361,13 +1511,23 @@
       border-bottom: 1px solid #e9dfcd;
     }
 
-    .halls-card-head h3 {
+    .halls-card--district .halls-card-head {
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+    }
+
+    .halls-card-head h3,
+    .halls-card-head h4 {
       margin: 0;
       font-family: "Hahmlet", serif;
       font-size: 1.2rem;
       font-weight: 600;
       color: #1c1610;
       letter-spacing: -0.02em;
+    }
+
+    .halls-card--district .halls-card-head h4 {
+      font-size: 1.08rem;
     }
 
     .halls-count {
@@ -1412,9 +1572,18 @@
       word-break: keep-all;
     }
 
+    .halls-card--district .halls-list {
+      gap: 6px;
+    }
+
+    .halls-card--district .halls-list li {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
     .halls-note {
       max-width: 900px;
-      margin: 22px auto 0;
+      margin: 24px auto 0;
       font-size: 0.8rem;
       color: #66645e;
       line-height: 1.7;
@@ -1429,12 +1598,38 @@
     }
 
     @media (max-width: 640px) {
+      #halls {
+        padding: 22px 12px 36px;
+      }
+      .halls-summary {
+        padding: 16px 16px;
+        font-size: 0.98rem;
+        gap: 10px;
+      }
+      .halls-summary-sub {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.8rem;
+      }
+      .halls-summary-toggle {
+        padding: 4px 10px;
+        font-size: 0.78rem;
+      }
+      .halls-body {
+        padding: 22px 14px 22px;
+      }
       .halls-card {
         padding: 22px 16px 20px;
+      }
+      .halls-card--district {
+        padding: 16px 14px 16px;
       }
       .halls-list li {
         padding: 6px 10px;
         font-size: 0.86rem;
+      }
+      .halls-card--district .halls-list li {
+        font-size: 0.83rem;
       }
     }
   </style>
@@ -1633,75 +1828,6 @@
     </div>
   </section>
 
-  <section id="halls" aria-labelledby="halls-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">FUNERAL HALLS</span>
-        <h2 id="halls-title">전국 주요 장례식장 출동 안내</h2>
-        <p>24시간 상담 · 빈소 평수 및 할인 혜택 안내 (<a href="tel:16617424" class="halls-tel">1661-7424</a>)</p>
-      </div>
-
-      <div class="halls-grid">
-        <article class="halls-card">
-          <div class="halls-card-head">
-            <h3>의정부</h3>
-            <span class="halls-count">6곳</span>
-          </div>
-          <p class="halls-sub">경기도 의정부시</p>
-          <ul class="halls-list">
-            <li>의정부을지대학교병원 장례식장</li>
-            <li>보람의정부장례식장</li>
-            <li>의정부장례예식장</li>
-            <li>경기도의료원 의정부병원 장례식장</li>
-            <li>의정부백병원장례식장</li>
-            <li>중앙병원장례식장</li>
-          </ul>
-        </article>
-
-        <article class="halls-card">
-          <div class="halls-card-head">
-            <h3>경기북부</h3>
-            <span class="halls-count">10곳</span>
-          </div>
-          <p class="halls-sub">양주 · 포천 · 동두천 · 구리 · 남양주 · 파주</p>
-          <ul class="halls-list">
-            <li>양주한국병원장례식장</li>
-            <li>양주장례문화원</li>
-            <li>양주예쓰병원장례식장</li>
-            <li>포천장례문화원</li>
-            <li>포천우리병원장례식장</li>
-            <li>동두천이담장례식장</li>
-            <li>한양대구리병원장례식장</li>
-            <li>남양주현대병원장례식장</li>
-            <li>남양주장례식장</li>
-            <li>파주병원장례식장</li>
-          </ul>
-        </article>
-
-        <article class="halls-card">
-          <div class="halls-card-head">
-            <h3>서울 주요</h3>
-            <span class="halls-count">9곳</span>
-          </div>
-          <p class="halls-sub">노원 · 도봉 · 강남 · 송파 등</p>
-          <ul class="halls-list">
-            <li>서울아산병원장례식장</li>
-            <li>원자력병원장례식장</li>
-            <li>한일병원장례식장</li>
-            <li>상계백병원장례식장</li>
-            <li>노원을지대학교병원장례식장</li>
-            <li>삼성서울병원장례식장</li>
-            <li>서울대학교병원장례식장</li>
-            <li>서울성모병원장례식장</li>
-            <li>신촌세브란스병원장례식장</li>
-          </ul>
-        </article>
-      </div>
-
-      <p class="halls-note">※ 위 목록은 나래의전이 상조 행사 출동·진행을 지원하는 주요 장례식장 안내이며, 각 병원·장례식장과의 공식 제휴·직영 시설을 의미하지 않습니다. 목록 외 전국 모든 장례식장에서도 24시간 진행 및 화장장 무료 예약 대행이 가능합니다.</p>
-    </div>
-  </section>
-
   <section id="consult">
     <div class="container">
       <div class="section-head">
@@ -1787,6 +1913,345 @@
           <button type="button" class="btn-gold" onclick="resetForm()">다시 입력하기</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="halls" aria-labelledby="halls-title">
+    <div class="container">
+      <details class="halls-accordion" id="hallsDetails">
+        <summary class="halls-summary">
+          <span class="halls-summary-title">
+            <span class="halls-summary-arrow" aria-hidden="true">▸</span>
+            <span class="halls-summary-text">전국 주요 장례식장 출동 안내 <span class="halls-summary-sub">(의정부 · 경기북부 · 서울 전 지역)</span></span>
+          </span>
+          <span class="halls-summary-toggle" aria-hidden="true"><span class="when-closed">펼쳐보기</span><span class="when-open">접기</span></span>
+        </summary>
+        <div class="halls-body">
+          <div class="section-head">
+            <span class="eyebrow">FUNERAL HALLS</span>
+            <h2 id="halls-title">전국 주요 장례식장 출동 안내</h2>
+            <p>24시간 상담 · 빈소 평수 및 할인 혜택 안내 (<a href="tel:16617424" class="halls-tel">1661-7424</a>)</p>
+          </div>
+
+          <div class="halls-grid halls-grid-2">
+            <article class="halls-card">
+              <div class="halls-card-head">
+                <h3>의정부</h3>
+                <span class="halls-count">6곳</span>
+              </div>
+              <p class="halls-sub">경기도 의정부시</p>
+              <ul class="halls-list">
+                <li>의정부을지대학교병원 장례식장</li>
+                <li>보람의정부장례식장</li>
+                <li>의정부장례예식장</li>
+                <li>경기도의료원 의정부병원 장례식장</li>
+                <li>의정부백병원장례식장</li>
+                <li>중앙병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card">
+              <div class="halls-card-head">
+                <h3>경기북부</h3>
+                <span class="halls-count">10곳</span>
+              </div>
+              <p class="halls-sub">양주 · 포천 · 동두천 · 구리 · 남양주 · 파주</p>
+              <ul class="halls-list">
+                <li>양주한국병원장례식장</li>
+                <li>양주장례문화원</li>
+                <li>양주예쓰병원장례식장</li>
+                <li>포천장례문화원</li>
+                <li>포천우리병원장례식장</li>
+                <li>동두천이담장례식장</li>
+                <li>한양대구리병원장례식장</li>
+                <li>남양주현대병원장례식장</li>
+                <li>남양주장례식장</li>
+                <li>파주병원장례식장</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="halls-group-title">서울특별시 <small>24개 자치구 · 59곳</small></h3>
+          <div class="halls-grid halls-grid-3">
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>강남구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>삼성서울병원장례식장</li>
+                <li>연세대학교 강남장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>강동구</h4>
+                <span class="halls-count">3곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>강동경희대학교병원장례식장</li>
+                <li>강동성심병원장례식장</li>
+                <li>서울현대요양병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>강북구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>서울좋은병원장례식장</li>
+                <li>대한병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>강서구</h4>
+                <span class="halls-count">3곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>이대서울병원장례식장</li>
+                <li>강서개화장례식장</li>
+                <li>강서장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>관악구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>우신장례식장(정겨운)</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>광진구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>건국대학교병원장례식장</li>
+                <li>혜민병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>구로구</h4>
+                <span class="halls-count">3곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>고려대구로병원장례식장</li>
+                <li>구로성심병원장례식장</li>
+                <li>쉴낙원 서울제중장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>금천구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>쉴낙원 서울장례식장</li>
+                <li>독산장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>노원구</h4>
+                <span class="halls-count">5곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>원자력병원장례식장</li>
+                <li>인제대학교 상계백병원장례식장</li>
+                <li>노원을지대학교병원장례식장</li>
+                <li>더조은장례식장</li>
+                <li>태릉성심장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>도봉구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>한일병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>동대문구</h4>
+                <span class="halls-count">4곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>경희의료원장례식장</li>
+                <li>서울특별시 동부병원장례식장</li>
+                <li>삼육서울병원장례식장(추모관)</li>
+                <li>코리아병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>동작구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>중앙대학교병원장례식장</li>
+                <li>서울특별시 보라매병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>서대문구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>신촌세브란스병원장례식장</li>
+                <li>동신병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>서초구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>서울성모장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>성동구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>한양대학교병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>성북구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>고려대학교안암병원장례식장</li>
+                <li>뉴타운장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>송파구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>서울아산병원장례식장</li>
+                <li>경찰병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>양천구</h4>
+                <span class="halls-count">4곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>이대목동병원장례식장</li>
+                <li>홍익병원장례식장</li>
+                <li>메디힐병원장례식장</li>
+                <li>양천효병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>영등포구</h4>
+                <span class="halls-count">8곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>여의도성모장례식장</li>
+                <li>교원예움 서서울장례식장</li>
+                <li>영등포장례식장</li>
+                <li>신화장례식장</li>
+                <li>성애장례식장</li>
+                <li>한강성심병원장례식장</li>
+                <li>복지장례문화원</li>
+                <li>한림대 강남성심병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>용산구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>순천향서울장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>은평구</h4>
+                <span class="halls-count">3곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>가톨릭대학교 은평성모장례식장</li>
+                <li>청구성심병원장례식장</li>
+                <li>은평요양병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>종로구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>서울대학교병원장례식장</li>
+                <li>서울적십자병원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>중구</h4>
+                <span class="halls-count">1곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>국립중앙의료원장례식장</li>
+              </ul>
+            </article>
+
+            <article class="halls-card halls-card--district">
+              <div class="halls-card-head">
+                <h4>중랑구</h4>
+                <span class="halls-count">2곳</span>
+              </div>
+              <ul class="halls-list">
+                <li>서울특별시 서울의료원장례식장</li>
+                <li>면목녹색병원장례식장</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="halls-note">※ 본 안내의 장례식장은 나래의전과 공식 제휴·직영 관계가 아닌, 출동 및 장례 진행 지원이 가능한 시설 안내입니다. 목록 외 전국 모든 장례식장에서도 24시간 진행 및 화장장 무료 예약 대행이 가능합니다.<br />※ 서울 장례식장 목록은 보건복지부 e하늘 장사정보시스템 등록 현황(2026-12-29 기준)을 기준으로 정리했습니다.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -2475,6 +2940,21 @@
       document.getElementById("consultForm").style.display = "block";
       document.getElementById("successBox").classList.remove("show");
     }
+
+    // Open the funeral halls accordion when arriving via #halls (e.g. ad review link)
+    function syncHallsFromHash() {
+      if (location.hash !== "#halls") return;
+      const hallsDetails = document.getElementById("hallsDetails");
+      if (hallsDetails && !hallsDetails.open) hallsDetails.open = true;
+      const hallsSection = document.getElementById("halls");
+      if (hallsSection) {
+        requestAnimationFrame(function () {
+          hallsSection.scrollIntoView({ block: "start" });
+        });
+      }
+    }
+    window.addEventListener("hashchange", syncHallsFromHash);
+    syncHallsFromHash();
   </script>
 </body>
 </html>
