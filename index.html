@@ -1439,8 +1439,33 @@
     }
 
     .halls-body {
-      padding: 30px 24px 28px;
+      padding: 26px 20px 24px;
       border-top: 1px solid #e9dfcd;
+      max-height: 300px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c7ae7c #f5eee0;
+    }
+
+    .halls-body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .halls-body::-webkit-scrollbar-track {
+      background: #f5eee0;
+      border-radius: 999px;
+    }
+
+    .halls-body::-webkit-scrollbar-thumb {
+      background: #c7ae7c;
+      border-radius: 999px;
+      border: 2px solid #f5eee0;
+    }
+
+    .halls-body::-webkit-scrollbar-thumb:hover {
+      background: #ab8c54;
     }
 
     .halls-body .section-head {
@@ -1936,7 +1961,7 @@
 
   <section id="halls" aria-labelledby="halls-title">
     <div class="container">
-      <details class="halls-accordion" id="hallsDetails">
+      <details class="halls-accordion" id="hallsDetails" open>
         <summary class="halls-summary">
           <span class="halls-summary-title">
             <span class="halls-summary-arrow" aria-hidden="true">▸</span>
@@ -2052,7 +2077,7 @@
                 <li>원자력병원장례식장</li>
                 <li>인제대학교 상계백병원장례식장</li>
                 <li>노원을지대학교병원장례식장</li>
-                <li>더조은장례식장</li>
+                <li>더조은요양병원장례식장(더조은장례식장)</li>
                 <li>태릉성심장례식장</li>
               </ul>
             </article>
