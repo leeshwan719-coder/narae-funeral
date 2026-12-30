@@ -5238,6 +5238,10 @@
       if (titleEl) {
         titleEl.textContent = (calcState.region === "인천" ? "서울·경기 참고" : calcState.region) + " 장례식장 공개가격 비교표 보기";
       }
+      // 새 결과에서는 이전 검색어를 비워 선택한 지역 전체가 보이게 한다
+      calcHallFilter = "";
+      var searchReset = document.getElementById("calcHallSearch");
+      if (searchReset) searchReset.value = "";
       renderCalcHallList();
     }
 
@@ -5289,7 +5293,7 @@
 
       // 실제 정제 데이터만 롤링 (가격이 확인된 장례식장)
       var rows = calcRegionFacilities().filter(function (r) { return !!r[3]; });
-      rows.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0) || a[0].localeCompare(b[0], "ko"); });
+      rows.sort(function (a, b) { return (a[3] || 0) - (b[3] || 0) || a[0].localeCompare(b[0], "ko"); });
       rows = rows.slice(0, 30);
       if (rows.length) {
         var half = rows.map(function (r) {
