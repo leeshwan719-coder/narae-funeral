@@ -756,7 +756,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 60;
+      z-index: 950;
       padding: 0;
     }
 
@@ -1854,6 +1854,465 @@
         font-size: 0.66rem;
       }
     }
+
+    /* Anchor offset for the sticky header */
+    #about, #products, #process, #calculator, #consult {
+      scroll-margin-top: 72px;
+    }
+
+    /* ===== Funeral Cost Calculator (#calculator) ===== */
+    #calculator {
+      background: linear-gradient(180deg, #fbf8f2 0%, #f7f3eb 100%);
+      scroll-margin-top: 84px;
+      padding: 56px 18px 60px;
+    }
+
+    #calculator .calc-head {
+      margin-bottom: 24px;
+    }
+
+    #calculator .calc-head .eyebrow {
+      color: #a68443;
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    #calculator .calc-head h2 {
+      font-size: clamp(1.55rem, 3.6vw, 2.1rem);
+      font-weight: 800;
+      color: #23201b;
+      margin: 0 0 8px;
+    }
+
+    #calculator .calc-head p {
+      color: #5f584d;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    .calc-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid #e4d6bc;
+      border-radius: 22px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 16px 40px rgba(92, 68, 32, 0.09);
+    }
+
+    .calc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .calc-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #c9a961;
+      background: #f9f2e4;
+      color: #7d5e2a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .calc-basis {
+      color: #857c6e;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .calc-step {
+      margin-bottom: 18px;
+    }
+
+    .calc-q {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calc-check {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #a68443;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-check svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .calc-q h3 {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #23201b;
+      letter-spacing: -0.01em;
+    }
+
+    .calc-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calc-options[hidden],
+    .calc-disabled-note[hidden] {
+      display: none !important;
+    }
+
+    .calc-opt {
+      min-height: 46px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid #e2d6c1;
+      background: #f5efe4;
+      color: #5c5346;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      word-break: keep-all;
+    }
+
+    .calc-opt:active {
+      transform: scale(0.98);
+    }
+
+    .calc-opt.is-active {
+      background: #23201b;
+      color: #e8c98b;
+      border-color: #c9a961;
+      box-shadow: inset 0 0 0 1px #c9a961;
+    }
+
+    .calc-opt:focus-visible {
+      outline: 2px solid #c9a961;
+      outline-offset: 2px;
+    }
+
+    .calc-step.is-disabled .calc-q {
+      opacity: 0.55;
+    }
+
+    .calc-disabled-note {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed #d6c5a3;
+      background: #faf5ec;
+      color: #6b6254;
+      font-size: 0.87rem;
+      font-weight: 600;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .calc-result {
+      margin-top: 4px;
+      padding: 18px 16px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #d8be8a;
+      background: linear-gradient(180deg, #fcf8ef 0%, #f6ecda 100%);
+    }
+
+    .calc-result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .calc-result-label {
+      color: #6b6254;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .calc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #23201b;
+      color: #e8c98b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .calc-total {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(1.75rem, 5.4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #1d1a16;
+      margin: 2px 0 12px;
+      word-break: keep-all;
+    }
+
+    .calc-breakdown {
+      padding-top: 10px;
+      border-top: 1px solid rgba(168, 132, 67, 0.35);
+      color: #453d32;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .calc-promise {
+      margin-top: 6px;
+      color: #946d2c;
+      font-size: 0.86rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .calc-tier-note {
+      margin-top: 8px;
+      color: #7a7264;
+      font-size: 0.79rem;
+      word-break: keep-all;
+    }
+
+    .calc-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .calc-cta-main,
+    .calc-cta-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      word-break: keep-all;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .calc-cta-main {
+      background: #23201b;
+      color: #e8c98b;
+      border: 1.5px solid #23201b;
+    }
+
+    .calc-cta-main:active {
+      transform: scale(0.985);
+      opacity: 0.92;
+    }
+
+    .calc-cta-sub {
+      background: #fffdf9;
+      color: #23201b;
+      border: 1.5px solid #c9b078;
+    }
+
+    .calc-cta-sub:active {
+      transform: scale(0.985);
+      background: #f7efe0;
+    }
+
+    .calc-note {
+      max-width: 720px;
+      margin: 14px auto 0;
+      color: #7a7264;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .calc-note strong {
+      color: #5f584d;
+    }
+
+    @keyframes consultFlash {
+      0% { box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.55); }
+      35% { box-shadow: 0 0 0 5px rgba(201, 169, 97, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 169, 97, 0); }
+    }
+
+    .field select.consult-flash {
+      border-color: #a68443;
+      animation: consultFlash 1.8s ease-out 1;
+    }
+
+    @media (min-width: 640px) {
+      .calc-card {
+        padding: 30px 30px 28px;
+      }
+      .calc-actions {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #calculator {
+        padding: 40px 12px 44px;
+      }
+      .calc-card {
+        padding: 20px 14px 18px;
+        border-radius: 18px;
+      }
+      .calc-opt {
+        font-size: 0.84rem;
+        min-height: 44px;
+        padding: 6px 4px;
+      }
+      .calc-q h3 {
+        font-size: 0.95rem;
+      }
+      .calc-result {
+        padding: 16px 13px 14px;
+      }
+      .calc-cta-main {
+        font-size: 1rem;
+        min-height: 54px;
+      }
+      .calc-cta-sub {
+        min-height: 48px;
+        font-size: 0.93rem;
+      }
+    }
+
+    /* ===== Mobile bottom fixed nav ===== */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(78px + var(--safe-bottom));
+      }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        background: rgba(253, 250, 245, 0.98);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(168, 136, 82, 0.45);
+        box-shadow: 0 -6px 20px rgba(35, 32, 27, 0.08);
+        padding: 6px 2px env(safe-area-inset-bottom);
+      }
+
+      .nav-item {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 54px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px 5px;
+        border: none;
+        background: transparent;
+        color: #7a7264;
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        white-space: nowrap;
+      }
+
+      .nav-item svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      .nav-item.active {
+        color: #a68443;
+      }
+
+      .nav-item.active::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 2.5px;
+        border-radius: 2px;
+        background: #c9a961;
+      }
+
+      .nav-item--home {
+        justify-content: flex-end;
+        padding-top: 0;
+        margin-top: -24px;
+      }
+
+      .nav-home-circle {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #23201b;
+        border: 2px solid #c9a961;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(35, 32, 27, 0.28);
+        margin-bottom: 3px;
+      }
+
+      .nav-home-circle svg {
+        width: 24px;
+        height: 24px;
+        color: #e8c98b;
+      }
+
+      .nav-item--home .nav-label {
+        color: #23201b;
+        font-weight: 700;
+        padding-bottom: 3px;
+      }
+
+      .nav-item--home.active .nav-label {
+        color: #a68443;
+      }
+
+      .nav-item--home.active .nav-home-circle {
+        box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.45), 0 8px 18px rgba(35, 32, 27, 0.3);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1872,6 +2331,7 @@
       <nav class="nav-links">
         <a href="#about">회사소개</a>
         <a href="#products">상품안내</a>
+        <a href="#calculator">비용계산</a>
         <a href="#process">이용절차</a>
         <!-- <a href="#reviews">이용후기</a> -->
         <a href="#faq">자주하는 질문</a>
@@ -1885,8 +2345,8 @@
     <div class="hero-pattern"></div>
     <div class="hero-inner">
       <span class="eyebrow">NARAE FUNERAL SERVICE</span>
-      <h1>가입비 0원 · 월 납입 0원,<br /><span class="hero-gold">무빈소 99만원부터</span></h1>
-      <p>장례를 마친 뒤, 쓰신 만큼만 정산하는 <span class="hero-keep">후불제 상조 나래의전</span><br />미사용 용품 100% 페이백 · <span class="hero-keep">국가공인 지도사 전담</span></p>
+      <h1>가입비 없는 상조 나래의전<br /><span class="hero-gold">무빈소 99만원 정찰제</span></h1>
+      <p>가족형 190만원 · 일반형 260만원 정찰제 · 장례 후 정산<br />미사용 용품 100% 페이백 · <span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</p>
       <div class="hero-actions">
         <a href="tel:16617424" class="btn-gold">1661-7424 바로 연결</a>
         <a href="#consult" class="btn-outline-light">무료 사전 상담</a>
@@ -1973,6 +2433,79 @@
           <button type="button" class="product-plus" aria-label="최고급형 상세 구성 보기">+</button>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head calc-head">
+        <span class="eyebrow">FUNERAL COST CALCULATOR</span>
+        <h2 id="calc-title">장례 비용 계산</h2>
+        <p>3가지만 고르면 예상 총액과 딱 맞는 상품을 알려드려요</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-card-top">
+          <span class="calc-chip">예시 계산 결과</span>
+          <span class="calc-basis">나래의전 정찰제 기준</span>
+        </div>
+
+        <div class="calc-step">
+          <div class="calc-q">
+            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+            <h3 id="calc-q1">어디에서 모시나요?</h3>
+          </div>
+          <div class="calc-options" data-calc-group="region" role="group" aria-labelledby="calc-q1">
+            <button type="button" class="calc-opt" data-value="서울" aria-pressed="false">서울</button>
+            <button type="button" class="calc-opt is-active" data-value="경기" aria-pressed="true">경기</button>
+            <button type="button" class="calc-opt" data-value="인천" aria-pressed="false">인천</button>
+          </div>
+        </div>
+
+        <div class="calc-step">
+          <div class="calc-q">
+            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+            <h3 id="calc-q2">장례 형태는요?</h3>
+          </div>
+          <div class="calc-options" data-calc-group="type" role="group" aria-labelledby="calc-q2">
+            <button type="button" class="calc-opt" data-value="무빈소" aria-pressed="false">무빈소</button>
+            <button type="button" class="calc-opt" data-value="가족장" aria-pressed="false">가족장</button>
+            <button type="button" class="calc-opt is-active" data-value="일반장" aria-pressed="true">일반장</button>
+          </div>
+        </div>
+
+        <div class="calc-step" id="calcGuestStep">
+          <div class="calc-q">
+            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+            <h3 id="calc-q3">조문객은 몇 분 정도?</h3>
+          </div>
+          <div class="calc-options" id="calcGuestOptions" data-calc-group="guests" role="group" aria-labelledby="calc-q3">
+            <button type="button" class="calc-opt" data-value="g50" aria-pressed="false">50명 이하</button>
+            <button type="button" class="calc-opt is-active" data-value="g100" aria-pressed="true">100명 안팎</button>
+            <button type="button" class="calc-opt" data-value="g200" aria-pressed="false">200명+</button>
+          </div>
+          <p class="calc-disabled-note" id="calcGuestNote" hidden>빈소 없음 · 직계가족 중심 — 조문객 구분 없이 최소 실비로 계산합니다.</p>
+        </div>
+
+        <div class="calc-result" aria-live="polite">
+          <div class="calc-result-top">
+            <span class="calc-result-label">예상 합계 (부가세 별도 예시)</span>
+            <span class="calc-badge" id="calcBadge">일반형 추천</span>
+          </div>
+          <div class="calc-total" id="calcTotal">약 6,600,000원</div>
+          <div class="calc-breakdown" id="calcBreakdown">나래의전 상조 260만원 + 장례식장(빈소·식대 등) 약 400만원</div>
+          <div class="calc-promise">미사용 용품 100% 페이백 · 가입비·월 납입금 0원</div>
+          <div class="calc-tier-note">더 넉넉한 의전을 원하시면 고급형 350만원 · 최고급형 490만원</div>
+        </div>
+
+        <div class="calc-actions">
+          <a href="tel:16617424" class="calc-cta-main">1661-7424 정확한 견적 무료 상담</a>
+          <button type="button" class="calc-cta-sub" onclick="applyCalcToConsult()">이 구성으로 무료 상담 신청</button>
+        </div>
+      </div>
+
+      <p class="calc-note">※ 실제 총비용은 선택하시는 장례식장·식대·화장장 사용료에 따라 달라지는 <strong>예상 예시</strong>입니다.</p>
+      <p class="calc-note">※ 나래의전 정찰제 5단계 상품(무빈소 99만원 · 가족형 190만원 · 일반형 260만원 · 고급형 350만원 · 최고급형 490만원)과 수도권 장례식장 평균 실비를 기준으로 계산한 참고 금액입니다.</p>
     </div>
   </section>
 
@@ -2926,6 +3459,32 @@
     </div>
   </footer>
 
+  <!-- Mobile bottom fixed nav (mobile only, <= 768px) -->
+  <nav class="mobile-bottom-nav" aria-label="빠른 메뉴">
+    <a href="#halls" class="nav-item" data-nav-target="halls">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-5h5v5"/></svg>
+      <span>장례식장</span>
+    </a>
+    <a href="#process" class="nav-item" data-nav-target="process">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12"/><path d="M8.5 12h12"/><path d="M8.5 18h12"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>
+      <span>절차</span>
+    </a>
+    <button type="button" class="nav-item nav-item--home" data-nav-target="top" onclick="scrollToTopSmooth()">
+      <span class="nav-home-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      </span>
+      <span class="nav-label">처음</span>
+    </button>
+    <a href="#calculator" class="nav-item" data-nav-target="calculator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8"/><path d="M8.5 11h.01"/><path d="M12 11h.01"/><path d="M15.5 11h.01"/><path d="M8.5 14h.01"/><path d="M12 14h.01"/><path d="M15.5 14h.01"/><path d="M8.5 17h.01"/><path d="M12 17h.01"/><path d="M15.5 17h.01"/></svg>
+      <span>비용계산</span>
+    </a>
+    <a href="#products" class="nav-item" data-nav-target="products">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+      <span>상품</span>
+    </a>
+  </nav>
+
   <!-- Review Write Modal -->
   <div id="reviewModal" class="modal-backdrop" onclick="closeReviewModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()" style="max-width: 520px;">
@@ -3703,6 +4262,170 @@
         });
       }
       applyFilter();
+    })();
+
+    // ===== Funeral Cost Calculator (#calculator) =====
+    var CALC_PRODUCT = {
+      mobinso: { name: "무빈소 장례", badge: "무빈소 추천", price: 990000, label: "99만원", selectVal: "무빈소 장례 (99만원)" },
+      family: { name: "가족형", badge: "가족형 추천", price: 1900000, label: "190만원", selectVal: "가족형 (190만원)" },
+      general: { name: "일반형", badge: "일반형 추천", price: 2600000, label: "260만원", selectVal: "일반형 (260만원)" },
+      premium: { name: "고급형", badge: "고급형 추천", price: 3500000, label: "350만원", selectVal: "고급형 (350만원)" },
+      top: { name: "최고급형", badge: "최고급형 추천", price: 4900000, label: "490만원", selectVal: "최고급형 (490만원)" }
+    };
+    var CALC_REGION_DELTA = { "서울": 800000, "경기": 0, "인천": -200000 };
+    var CALC_HALL_BASE = {
+      "가족장": { g50: 2200000, g100: 3200000, g200: 4300000 },
+      "일반장": { g50: 3000000, g100: 4000000, g200: 5800000 }
+    };
+    var CALC_MOBINSO_COST = { "서울": 800000, "경기": 650000, "인천": 600000 };
+    var calcState = { region: "경기", type: "일반장", guests: "g100" };
+
+    function calcManwon(amount) {
+      var man = Math.round((amount / 10000) * 10) / 10;
+      return man.toLocaleString("ko-KR") + "만원";
+    }
+
+    function calcWon(amount) {
+      return "약 " + amount.toLocaleString("ko-KR") + "원";
+    }
+
+    function getCalcQuote() {
+      if (calcState.type === "무빈소") {
+        var mobinso = CALC_PRODUCT.mobinso;
+        var extra = CALC_MOBINSO_COST[calcState.region];
+        return {
+          product: mobinso,
+          total: mobinso.price + extra,
+          hallText: "화장·운구·안치 등 실비 약 " + calcManwon(extra)
+        };
+      }
+      var key;
+      if (calcState.type === "가족장") {
+        key = calcState.guests === "g50" ? "family" : "general";
+      } else {
+        key = calcState.guests === "g200" ? "premium" : "general";
+      }
+      var product = CALC_PRODUCT[key];
+      var hall = CALC_HALL_BASE[calcState.type][calcState.guests] + (CALC_REGION_DELTA[calcState.region] || 0);
+      return {
+        product: product,
+        total: product.price + hall,
+        hallText: "장례식장(빈소·식대 등) 약 " + calcManwon(hall)
+      };
+    }
+
+    function renderCalculator() {
+      var quote = getCalcQuote();
+      var badgeEl = document.getElementById("calcBadge");
+      var totalEl = document.getElementById("calcTotal");
+      var breakdownEl = document.getElementById("calcBreakdown");
+      if (badgeEl) badgeEl.textContent = quote.product.badge;
+      if (totalEl) totalEl.textContent = calcWon(quote.total);
+      if (breakdownEl) {
+        breakdownEl.textContent = "나래의전 상조 " + quote.product.label + " + " + quote.hallText;
+      }
+    }
+
+    function syncGuestRow() {
+      var isMob = calcState.type === "무빈소";
+      var step = document.getElementById("calcGuestStep");
+      var options = document.getElementById("calcGuestOptions");
+      var note = document.getElementById("calcGuestNote");
+      if (step) step.classList.toggle("is-disabled", isMob);
+      if (options) {
+        options.hidden = isMob;
+        Array.prototype.forEach.call(options.querySelectorAll(".calc-opt"), function (btn) {
+          btn.disabled = isMob;
+        });
+      }
+      if (note) note.hidden = !isMob;
+    }
+
+    function applyCalcToConsult() {
+      var quote = getCalcQuote();
+      var select = document.getElementById("consultProduct");
+      if (select) {
+        select.value = quote.product.selectVal;
+        if (select.value !== quote.product.selectVal) {
+          Array.prototype.some.call(select.options, function (opt) {
+            if (opt.textContent.trim() === quote.product.selectVal) {
+              select.value = opt.value;
+              return true;
+            }
+            return false;
+          });
+        }
+        select.classList.remove("consult-flash");
+        void select.offsetWidth;
+        select.classList.add("consult-flash");
+      }
+      var consult = document.getElementById("consult");
+      if (consult) consult.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    (function initCalculator() {
+      var section = document.getElementById("calculator");
+      if (!section) return;
+      Array.prototype.forEach.call(section.querySelectorAll(".calc-options"), function (group) {
+        var key = group.dataset.calcGroup;
+        Array.prototype.forEach.call(group.querySelectorAll(".calc-opt"), function (btn) {
+          btn.addEventListener("click", function () {
+            if (btn.disabled) return;
+            calcState[key] = btn.dataset.value;
+            Array.prototype.forEach.call(group.querySelectorAll(".calc-opt"), function (b) {
+              var on = b === btn;
+              b.classList.toggle("is-active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            if (key === "type") syncGuestRow();
+            renderCalculator();
+          });
+        });
+      });
+      syncGuestRow();
+      renderCalculator();
+    })();
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ===== Mobile bottom nav: highlight the tab of the section in view =====
+    (function initMobileBottomNav() {
+      var nav = document.querySelector(".mobile-bottom-nav");
+      if (!nav) return;
+      var items = Array.prototype.slice.call(nav.querySelectorAll(".nav-item"));
+      var targets = ["products", "calculator", "process", "halls"]
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+      var ticking = false;
+
+      function updateActive() {
+        ticking = false;
+        var line = window.scrollY + window.innerHeight * 0.38;
+        var activeId = "top";
+        targets.forEach(function (el) {
+          var top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= line) activeId = el.id;
+        });
+        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) {
+          activeId = "halls";
+        }
+        items.forEach(function (item) {
+          var on = item.dataset.navTarget === activeId;
+          item.classList.toggle("active", on);
+          if (on) item.setAttribute("aria-current", "true");
+          else item.removeAttribute("aria-current");
+        });
+      }
+
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
+      }, { passive: true });
+      window.addEventListener("resize", updateActive);
+      updateActive();
     })();
   </script>
 </body>
