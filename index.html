@@ -196,6 +196,29 @@
       white-space: nowrap;
     }
 
+    .hero-motto {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: -8px auto 22px;
+      font-family: "Noto Serif KR", "Hahmlet", serif;
+      font-size: clamp(0.88rem, 1.3vw, 1.02rem);
+      font-weight: 500;
+      color: #7d5e2a;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .hero-motto::before,
+    .hero-motto::after {
+      content: "";
+      flex: 0 1 22px;
+      height: 1px;
+      background: rgba(150, 115, 60, 0.55);
+    }
+
     @media (max-width: 640px) {
       .hero {
         padding: 36px 14px 44px;
@@ -2347,6 +2370,7 @@
       <span class="eyebrow">NARAE FUNERAL SERVICE</span>
       <h1>가입비 없는 상조 나래의전<br /><span class="hero-gold">무빈소 99만원 정찰제</span></h1>
       <p>가족형 190만원 · 일반형 260만원 정찰제 · 장례 후 정산<br />미사용 용품 100% 페이백 · <span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</p>
+      <div class="hero-motto">“사랑하는 분의 마지막 길, 정성스럽게 모시겠습니다.”</div>
       <div class="hero-actions">
         <a href="tel:16617424" class="btn-gold">1661-7424 바로 연결</a>
         <a href="#consult" class="btn-outline-light">무료 사전 상담</a>
