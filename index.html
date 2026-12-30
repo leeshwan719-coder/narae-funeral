@@ -1923,6 +1923,10 @@
       box-shadow: 0 16px 40px rgba(92, 68, 32, 0.09);
     }
 
+    .calc-view[hidden] {
+      display: none !important;
+    }
+
     .calc-card-top {
       display: flex;
       align-items: center;
@@ -1952,7 +1956,7 @@
     }
 
     .calc-step {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .calc-q {
@@ -2047,8 +2051,349 @@
       word-break: keep-all;
     }
 
-    .calc-result {
+    /* 딥차콜 + 골드 실행 버튼 */
+    .calc-run {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 56px;
       margin-top: 4px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #c9a961;
+      background: linear-gradient(135deg, #2e2922 0%, #23201b 55%, #1a1713 100%);
+      color: #e8c98b;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(35, 32, 27, 0.22), inset 0 0 0 1px rgba(232, 201, 139, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .calc-run::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e8c98b;
+      box-shadow: 0 0 10px rgba(232, 201, 139, 0.9);
+      flex: 0 0 auto;
+    }
+
+    .calc-run:active {
+      transform: scale(0.985);
+    }
+
+    .calc-run:focus-visible {
+      outline: 2px solid #a68443;
+      outline-offset: 3px;
+    }
+
+    .calc-run-hint {
+      margin: 10px 0 0;
+      text-align: center;
+      color: #857c6e;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* 분석 롤링 카드 (딥차콜) */
+    .calc-analyzing {
+      margin: -4px -2px 0;
+      border-radius: 20px;
+      background: radial-gradient(120% 90% at 85% 0%, #352f26 0%, #23201b 55%, #191612 100%);
+      color: #f4ecdd;
+      padding: 22px 18px 18px;
+      box-shadow: inset 0 0 0 1px rgba(201, 169, 97, 0.25), 0 18px 40px rgba(20, 16, 10, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calc-an-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .calc-an-label {
+      font-size: 0.8rem;
+      color: #b9ae99;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .calc-an-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 139, 0.38);
+      background: rgba(232, 201, 139, 0.08);
+      color: #f0d69e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .calc-an-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e8c98b;
+      box-shadow: 0 0 0 0 rgba(232, 201, 139, 0.75);
+      animation: calcPulse 1.1s ease-out infinite;
+      flex: 0 0 auto;
+    }
+
+    @keyframes calcPulse {
+      0% { box-shadow: 0 0 0 0 rgba(232, 201, 139, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(232, 201, 139, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 201, 139, 0); }
+    }
+
+    .calc-an-title {
+      margin: 0 0 12px;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(1.12rem, 3.6vw, 1.35rem);
+      font-weight: 700;
+      color: #fff7e6;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .calc-an-title em {
+      font-style: normal;
+      color: #e8c98b;
+    }
+
+    .calc-an-countrow {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .calc-an-count {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(2.5rem, 11vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #fff8ea;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-an-total {
+      font-size: 0.98rem;
+      color: #ded3be;
+      font-weight: 600;
+    }
+
+    .calc-an-sub {
+      margin: 6px 0 14px;
+      font-size: 0.84rem;
+      color: #b9ae99;
+      word-break: keep-all;
+    }
+
+    .calc-an-ticker {
+      position: relative;
+      height: 170px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(255, 250, 240, 0.045);
+      border: 1px solid rgba(232, 201, 139, 0.12);
+      margin-bottom: 14px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    }
+
+    .calc-an-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: calcTicker 14s linear infinite;
+    }
+
+    .calc-an-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+      color: #e6dcc8;
+      white-space: nowrap;
+    }
+
+    .calc-an-row span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f3ead8;
+    }
+
+    .calc-an-row span:last-child {
+      flex: 0 0 auto;
+      color: #e8c98b;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes calcTicker {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+
+    .calc-an-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .calc-an-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: #8f8676;
+      font-weight: 600;
+      transition: color 0.25s ease;
+      word-break: keep-all;
+    }
+
+    .calc-an-step .calc-an-check {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 201, 139, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .calc-an-check svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      display: block;
+    }
+
+    .calc-an-step.is-on {
+      color: #fdf6e7;
+    }
+
+    .calc-an-step.is-on .calc-an-check {
+      background: #c9a961;
+      border-color: #e8c98b;
+      transform: scale(1.04);
+    }
+
+    .calc-an-step.is-on .calc-an-check svg {
+      opacity: 1;
+    }
+
+    .calc-an-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(232, 201, 139, 0.16);
+    }
+
+    .calc-an-progress {
+      flex: 1 1 auto;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .calc-an-progress i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #a68443, #e8c98b);
+    }
+
+    .calc-skip {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid rgba(232, 201, 139, 0.35);
+      color: #e8c98b;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .calc-skip:active {
+      background: rgba(232, 201, 139, 0.12);
+    }
+
+    /* 결과 카드 */
+    .calc-res-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-again {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #d8be8a;
+      background: #fffdf9;
+      color: #23201b;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .calc-again:active {
+      background: #f7efe0;
+    }
+
+    .calc-res-summary {
+      color: #6b6254;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .calc-result {
+      margin-top: 0;
       padding: 18px 16px 16px;
       border-radius: 16px;
       border: 1.5px solid #d8be8a;
@@ -2101,6 +2446,11 @@
       word-break: keep-all;
     }
 
+    .calc-breakdown strong {
+      color: #23201b;
+      font-weight: 800;
+    }
+
     .calc-promise {
       margin-top: 6px;
       color: #946d2c;
@@ -2109,11 +2459,236 @@
       word-break: keep-all;
     }
 
+    .calc-factors {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .calc-factor {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(201, 169, 97, 0.3);
+      border-radius: 10px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .calc-factor span {
+      display: block;
+      color: #857c6e;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .calc-factor strong {
+      display: block;
+      color: #23201b;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-factor small {
+      display: block;
+      color: #857c6e;
+      font-size: 0.68rem;
+      margin-top: 1px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .calc-formula {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(201, 169, 97, 0.1);
+      color: #5f584d;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .calc-formula strong {
+      color: #7d5e2a;
+    }
+
     .calc-tier-note {
       margin-top: 8px;
       color: #7a7264;
       font-size: 0.79rem;
       word-break: keep-all;
+    }
+
+    /* 공개가격 비교표 아코디언 */
+    .calc-compare {
+      margin-top: 14px;
+      border: 1.5px solid #e2d2b4;
+      border-radius: 14px;
+      background: #fffdf9;
+      overflow: hidden;
+    }
+
+    .calc-compare summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 14px;
+      cursor: pointer;
+      color: #23201b;
+      font-weight: 800;
+      font-size: 0.94rem;
+      word-break: keep-all;
+    }
+
+    .calc-compare summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .calc-compare summary::after {
+      content: "+";
+      color: #a68443;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-left: 4px;
+      flex: 0 0 auto;
+    }
+
+    .calc-compare[open] summary::after {
+      content: "−";
+    }
+
+    .calc-compare-n {
+      color: #857c6e;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .calc-compare-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid #efe4cf;
+    }
+
+    .calc-compare-tools {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+
+    .calc-compare-search {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2d6c1;
+      background: #faf6ee;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: #23201b;
+    }
+
+    .calc-compare-sort {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2d6c1;
+      background: #faf6ee;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: #23201b;
+    }
+
+    .calc-compare-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 340px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #efe4cf;
+      border-radius: 10px;
+      background: #fffefb;
+    }
+
+    .calc-hall-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1e7d4;
+    }
+
+    .calc-hall-row:last-child {
+      border-bottom: none;
+    }
+
+    .calc-hall-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .calc-hall-main strong {
+      color: #23201b;
+      font-size: 0.88rem;
+      font-weight: 700;
+      word-break: keep-all;
+      min-width: 0;
+    }
+
+    .calc-hall-main span {
+      color: #857c6e;
+      font-size: 0.74rem;
+      flex: 0 0 auto;
+    }
+
+    .calc-hall-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 0.78rem;
+      color: #453d32;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-hp em {
+      font-style: normal;
+      color: #a68443;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .calc-hp.is-na {
+      color: #9b9282;
+    }
+
+    .calc-compare-empty {
+      padding: 18px 10px;
+      text-align: center;
+      color: #857c6e;
+      font-size: 0.84rem;
+    }
+
+    .calc-compare-note {
+      margin: 9px 0 0;
+      color: #857c6e;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .calc-compare-note a,
+    .calc-note a {
+      color: #7d5e2a;
+      text-decoration: underline;
     }
 
     .calc-actions {
@@ -2224,6 +2799,32 @@
       .calc-q h3 {
         font-size: 0.95rem;
       }
+      .calc-run {
+        min-height: 52px;
+        font-size: 0.98rem;
+        padding: 12px 12px;
+      }
+      .calc-analyzing {
+        padding: 18px 14px 14px;
+        border-radius: 16px;
+      }
+      .calc-an-ticker {
+        height: 136px;
+      }
+      .calc-an-row {
+        font-size: 0.78rem;
+        padding: 0 10px;
+      }
+      .calc-an-step {
+        font-size: 0.86rem;
+      }
+      .calc-res-head {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .calc-res-summary {
+        text-align: left;
+      }
       .calc-result {
         padding: 14px 12px 12px;
       }
@@ -2242,6 +2843,21 @@
       .calc-tier-note {
         margin-top: 5px;
         font-size: 0.74rem;
+      }
+      .calc-factors {
+        gap: 6px;
+      }
+      .calc-factor {
+        padding: 8px 9px;
+      }
+      .calc-factor strong {
+        font-size: 0.88rem;
+      }
+      .calc-compare-tools {
+        flex-direction: column;
+      }
+      .calc-compare-sort {
+        width: 100%;
       }
       .calc-actions {
         margin-top: 12px;
@@ -2367,6 +2983,55 @@
       .nav-item--home.active .nav-home-circle {
         box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.45), 0 8px 18px rgba(35, 32, 27, 0.3);
       }
+
+      /* 모바일 히어로 압축: 작은 화면·큰 글씨에서도 '무료 사전 상담' 버튼이 하단 메뉴바와 겹치지 않게 */
+      body {
+        padding-bottom: calc(92px + var(--safe-bottom));
+      }
+
+      .hero {
+        padding: 20px 12px 24px;
+      }
+
+      .hero-inner {
+        padding: 22px 16px 22px;
+        border-radius: 18px;
+      }
+
+      .hero .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        margin-bottom: 8px;
+      }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.34rem, 6vw, 1.78rem);
+        line-height: 1.3;
+      }
+
+      .hero p {
+        margin: 0 auto 16px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .hero-motto {
+        margin: 0 auto 16px;
+        gap: 8px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+
+      .hero-actions {
+        gap: 8px;
+      }
+
+      .hero-actions a {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 0.92rem;
+      }
     }
   </style>
 </head>
@@ -2400,8 +3065,8 @@
     <div class="hero-pattern"></div>
     <div class="hero-inner">
       <span class="eyebrow">NARAE FUNERAL SERVICE</span>
-      <h1>가입비 없는 상조 나래의전<br /><span class="hero-gold">무빈소 99만원 정찰제</span></h1>
-      <p>가족형 190만원 · 일반형 260만원 정찰제 · 장례 후 정산<br />미사용 용품 100% 페이백 · <span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</p>
+      <h1>가입비 0원 · 월 납입 0원,<br /><span class="hero-gold">무빈소 99만원 정찰제</span></h1>
+      <p>가족장 190만원 · 일반장 260만원 정찰제 · 장례 후 정산<br />미사용 용품 100% 페이백 · <span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</p>
       <div class="hero-motto">“사랑하는 분의 마지막 길, 정성스럽게 모시겠습니다.”</div>
       <div class="hero-actions">
         <a href="tel:16617424" class="btn-gold">1661-7424 바로 연결</a>
@@ -2497,71 +3162,138 @@
       <div class="section-head calc-head">
         <span class="eyebrow">FUNERAL COST CALCULATOR</span>
         <h2 id="calc-title">장례 비용 계산</h2>
-        <p>3가지만 고르면 예상 총액과 딱 맞는 상품을 알려드려요</p>
+        <p>3가지만 고르면 실제 공개가격으로 비교해 예상 총액과 딱 맞는 상품을 알려드려요</p>
       </div>
 
-      <div class="calc-card">
-        <div class="calc-card-top">
-          <span class="calc-chip">예시 계산 결과</span>
-          <span class="calc-basis">나래의전 정찰제 기준</span>
+      <div class="calc-card" id="calcCard">
+        <!-- 1) 선택 단계 -->
+        <div class="calc-view" id="calcSetup">
+          <div class="calc-card-top">
+            <span class="calc-chip">실제 공개가격 비교</span>
+            <span class="calc-basis">보건복지부 e하늘 2026-11-17 기준</span>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-q">
+              <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <h3 id="calc-q1">어디에서 모시나요?</h3>
+            </div>
+            <div class="calc-options" data-calc-group="region" role="group" aria-labelledby="calc-q1">
+              <button type="button" class="calc-opt" data-value="서울" aria-pressed="false">서울</button>
+              <button type="button" class="calc-opt is-active" data-value="경기" aria-pressed="true">경기</button>
+              <button type="button" class="calc-opt" data-value="인천" aria-pressed="false">인천</button>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-q">
+              <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <h3 id="calc-q2">장례 형태는요?</h3>
+            </div>
+            <div class="calc-options" data-calc-group="type" role="group" aria-labelledby="calc-q2">
+              <button type="button" class="calc-opt" data-value="무빈소" aria-pressed="false">무빈소</button>
+              <button type="button" class="calc-opt" data-value="가족장" aria-pressed="false">가족장</button>
+              <button type="button" class="calc-opt is-active" data-value="일반장" aria-pressed="true">일반장</button>
+            </div>
+          </div>
+
+          <div class="calc-step" id="calcGuestStep">
+            <div class="calc-q">
+              <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <h3 id="calc-q3">조문객은 몇 분 정도?</h3>
+            </div>
+            <div class="calc-options" id="calcGuestOptions" data-calc-group="guests" role="group" aria-labelledby="calc-q3">
+              <button type="button" class="calc-opt" data-value="g50" aria-pressed="false">50명 이하</button>
+              <button type="button" class="calc-opt is-active" data-value="g100" aria-pressed="true">100명 안팎</button>
+              <button type="button" class="calc-opt" data-value="g200" aria-pressed="false">200명+</button>
+            </div>
+            <p class="calc-disabled-note" id="calcGuestNote" hidden>빈소 없음 · 직계가족 중심 — 조문객 구분 없이 최소 실비로 계산합니다.</p>
+          </div>
+
+          <button type="button" class="calc-run" id="calcRunBtn" onclick="startCalcAnalysis()">실제 공개가격 비교 계산하기</button>
+          <p class="calc-run-hint">서울·경기 장례식장 240곳의 보건복지부 e하늘 공개가격을 정제해 비교합니다.</p>
         </div>
 
-        <div class="calc-step">
-          <div class="calc-q">
-            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-            <h3 id="calc-q1">어디에서 모시나요?</h3>
+        <!-- 2) 분석 롤링 카드 -->
+        <div class="calc-view calc-analyzing" id="calcAnalyzing" hidden aria-live="polite">
+          <div class="calc-an-top">
+            <span class="calc-an-label">예상 장례 비용</span>
+            <span class="calc-an-badge"><span class="calc-an-dot" aria-hidden="true"></span>공개가격 비교 분석 중</span>
           </div>
-          <div class="calc-options" data-calc-group="region" role="group" aria-labelledby="calc-q1">
-            <button type="button" class="calc-opt" data-value="서울" aria-pressed="false">서울</button>
-            <button type="button" class="calc-opt is-active" data-value="경기" aria-pressed="true">경기</button>
-            <button type="button" class="calc-opt" data-value="인천" aria-pressed="false">인천</button>
+          <h3 class="calc-an-title" id="calcAnTitle"></h3>
+          <div class="calc-an-countrow">
+            <span class="calc-an-count" id="calcCounter">0</span>
+            <span class="calc-an-total">/ <span id="calcCountTotal">0곳 살펴봄</span></span>
+          </div>
+          <p class="calc-an-sub" id="calcAnSub"></p>
+          <div class="calc-an-ticker" aria-hidden="true">
+            <div class="calc-an-track" id="calcTickerTrack"></div>
+          </div>
+          <ul class="calc-an-steps">
+            <li class="calc-an-step" id="calcStep1">
+              <span class="calc-an-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#23201b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span id="calcStep1Text"></span>
+            </li>
+            <li class="calc-an-step" id="calcStep2">
+              <span class="calc-an-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#23201b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span id="calcStep2Text"></span>
+            </li>
+            <li class="calc-an-step" id="calcStep3">
+              <span class="calc-an-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#23201b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span id="calcStep3Text">나래의전 정찰제 상품 매칭</span>
+            </li>
+          </ul>
+          <div class="calc-an-foot">
+            <span class="calc-an-progress" aria-hidden="true"><i id="calcProgressBar"></i></span>
+            <button type="button" class="calc-skip" onclick="finishCalcAnalysis()">바로 결과 보기</button>
           </div>
         </div>
 
-        <div class="calc-step">
-          <div class="calc-q">
-            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-            <h3 id="calc-q2">장례 형태는요?</h3>
+        <!-- 3) 최종 결과 카드 -->
+        <div class="calc-view" id="calcResultView" hidden>
+          <div class="calc-res-head">
+            <button type="button" class="calc-again" onclick="backToCalcSetup()">‹ 다시 고르기</button>
+            <span class="calc-res-summary" id="calcSummary">경기 · 일반장 · 100명 안팎</span>
           </div>
-          <div class="calc-options" data-calc-group="type" role="group" aria-labelledby="calc-q2">
-            <button type="button" class="calc-opt" data-value="무빈소" aria-pressed="false">무빈소</button>
-            <button type="button" class="calc-opt" data-value="가족장" aria-pressed="false">가족장</button>
-            <button type="button" class="calc-opt is-active" data-value="일반장" aria-pressed="true">일반장</button>
-          </div>
-        </div>
 
-        <div class="calc-step" id="calcGuestStep">
-          <div class="calc-q">
-            <span class="calc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-            <h3 id="calc-q3">조문객은 몇 분 정도?</h3>
+          <div class="calc-result" aria-live="polite">
+            <div class="calc-result-top">
+              <span class="calc-result-label">예상 합계 (실제 공개가격 기준)</span>
+              <span class="calc-badge" id="calcBadge">일반형 추천</span>
+            </div>
+            <div class="calc-total" id="calcTotal">약 4,920,000원</div>
+            <div class="calc-breakdown" id="calcBreakdown">나래의전 상조 260만원 + 장례식장 예상 약 232만원</div>
+            <div class="calc-promise">미사용 용품 100% 페이백 · 가입비·월 납입금 0원</div>
+            <div class="calc-factors" id="calcFactors"></div>
+            <div class="calc-formula" id="calcFormula"></div>
+            <div class="calc-tier-note" id="calcTierNote">고급형 350만원 · 최고급형 490만원</div>
           </div>
-          <div class="calc-options" id="calcGuestOptions" data-calc-group="guests" role="group" aria-labelledby="calc-q3">
-            <button type="button" class="calc-opt" data-value="g50" aria-pressed="false">50명 이하</button>
-            <button type="button" class="calc-opt is-active" data-value="g100" aria-pressed="true">100명 안팎</button>
-            <button type="button" class="calc-opt" data-value="g200" aria-pressed="false">200명+</button>
-          </div>
-          <p class="calc-disabled-note" id="calcGuestNote" hidden>빈소 없음 · 직계가족 중심 — 조문객 구분 없이 최소 실비로 계산합니다.</p>
-        </div>
 
-        <div class="calc-result" aria-live="polite">
-          <div class="calc-result-top">
-            <span class="calc-result-label">예상 합계 (부가세 별도 예시)</span>
-            <span class="calc-badge" id="calcBadge">일반형 추천</span>
-          </div>
-          <div class="calc-total" id="calcTotal">약 6,600,000원</div>
-          <div class="calc-breakdown" id="calcBreakdown">나래의전 상조 260만원 + 장례식장(빈소·식대 등) 약 400만원</div>
-          <div class="calc-promise">미사용 용품 100% 페이백 · 가입비·월 납입금 0원</div>
-          <div class="calc-tier-note">고급형 350만원 · 최고급형 490만원</div>
-        </div>
+          <details class="calc-compare" id="calcCompare">
+            <summary><span id="calcCompareTitle">경기 장례식장 공개가격 비교표 보기</span><span class="calc-compare-n" id="calcCompareCount"></span></summary>
+            <div class="calc-compare-body">
+              <div class="calc-compare-tools">
+                <input id="calcHallSearch" class="calc-compare-search" type="search" placeholder="장례식장 이름·시·군 검색" aria-label="장례식장 검색" />
+                <select id="calcHallSort" class="calc-compare-sort" aria-label="정렬">
+                  <option value="binsoAsc">빈소 최저가 낮은순</option>
+                  <option value="binsoDesc">빈소 최저가 높은순</option>
+                  <option value="nameAsc">이름 가나다순</option>
+                </select>
+              </div>
+              <ul class="calc-compare-list" id="calcHallList"></ul>
+              <p class="calc-compare-note" id="calcCompareNote"></p>
+            </div>
+          </details>
 
-        <div class="calc-actions">
-          <a href="tel:16617424" class="calc-cta-main">1661-7424 정확한 견적 무료 상담</a>
-          <button type="button" class="calc-cta-sub" onclick="applyCalcToConsult()">이 구성으로 무료 상담 신청</button>
+          <div class="calc-actions">
+            <a href="tel:16617424" class="calc-cta-main">1661-7424 정확한 견적 무료 상담</a>
+            <button type="button" class="calc-cta-sub" onclick="applyCalcToConsult()">이 구성으로 무료 상담 신청</button>
+          </div>
         </div>
       </div>
 
-      <p class="calc-note">※ 실제 총비용은 선택하시는 장례식장·식대·화장장 사용료에 따라 달라지는 <strong>예상 예시</strong>입니다.</p>
-      <p class="calc-note">※ 나래의전 정찰제 5단계 상품(무빈소 99만원 · 가족형 190만원 · 일반형 260만원 · 고급형 350만원 · 최고급형 490만원)과 수도권 장례식장 평균 실비를 기준으로 계산한 참고 금액입니다.</p>
+      <p class="calc-note">※ <a href="https://www.15774129.go.kr/" target="_blank" rel="noopener">보건복지부 e하늘 공개가격</a>(2026-11-17 기준 · 공공누리 제1유형) 참고치이며, 실제 비용은 선택하신 장례식장·식대·화장장 사용료에 따라 달라집니다.</p>
+      <p class="calc-note">※ 나래의전 정찰제 5단계 상품(무빈소 99만원 · 가족형 190만원 · 일반형 260만원 · 고급형 350만원 · 최고급형 490만원)과 실제 공개가격 중앙값으로 계산한 참고 금액입니다.</p>
     </div>
   </section>
 
@@ -2644,7 +3376,6 @@
       <div class="section-head">
         <span class="eyebrow">CONSULTATION</span>
         <h2>24시간 상담 신청</h2>
-        <div style="max-width: 560px; margin: 14px auto 14px; padding: 12px 14px; border-top: 1px solid #decba8; border-bottom: 1px solid #decba8; font-family: 'Noto Serif KR', serif; font-size: 1.08rem; font-weight: 500; color: #7d5e2a; line-height: 1.55; word-break: keep-all;">“사랑하는 분의 마지막 길, 정성스럽게 모시겠습니다.”</div>
         <p>긴급 장례 출동부터 사전 상품·장지 문의까지 편하게 남겨주세요.</p>
       </div>
 
@@ -4321,6 +5052,13 @@
     })();
 
     // ===== Funeral Cost Calculator (#calculator) =====
+    // 보건복지부 e하늘 장례식장 공개가격 정제 데이터 (research/ehaneul/build_clean_prices.py 산출)
+    // 원천: 보건복지부 장례식장 가격정보(e하늘 장사정보시스템, 2026-11-17 기준 · 공공누리 제1유형) https://www.15774129.go.kr/
+    // 배열 키: [name, reg, sigungu, bMin(빈소 1일 최저), bMax(빈소 1일 최고), aDay(안치 1일), yeom(염습/입관), isHr(24h환산 여부)]
+    var EHANEUL_META = {"baseDate":"2026-11-17","source":"보건복지부 장례식장 가격정보(e하늘 장사정보시스템, 2026-11-17 기준 · 공공누리 제1유형)","sourceUrl":"https://www.15774129.go.kr/"};
+    var EHANEUL_STATS = {"서울":{"total":58,"withBinso":56,"withAnzhi":55,"withYeom":42,"withMealPerPerson":33,"withMealRows":47,"itemCount":427,"medBinsoMin":627000,"medBinsoMid":980000,"medBinsoMax":1308000,"medAnzhiDay":96000,"medYeom":300000,"medMealPerPerson":4950,"p25BinsoMin":480000,"p75BinsoMin":801000},"경기":{"total":182,"withBinso":171,"withAnzhi":170,"withYeom":123,"withMealPerPerson":80,"withMealRows":100,"itemCount":1099,"medBinsoMin":600000,"medBinsoMid":850000,"medBinsoMax":1140000,"medAnzhiDay":120000,"medYeom":300000,"medMealPerPerson":4600,"p25BinsoMin":432000,"p75BinsoMin":720000},"전체":{"total":240,"withBinso":227,"withAnzhi":225,"withYeom":165,"withMealPerPerson":113,"withMealRows":147,"itemCount":1526,"medBinsoMin":600000,"medBinsoMid":875000,"medBinsoMax":1200000,"medAnzhiDay":120000,"medYeom":300000,"medMealPerPerson":4700,"p25BinsoMin":458400,"p75BinsoMin":720000}};
+    var EHANEUL_PRICES = [["삼성서울병원장례식장","서울","강남구",756000,4872000,96000,null,0],["연세대학교 강남장례식장","서울","강남구",936000,1560000,108000,150000,0],["강동경희대학교병원장례식장","서울","강동구",648000,1800000,84000,400000,0],["강동성심병원장례식장","서울","강동구",840000,1992000,72000,100000,0],["서울현대요양병원장례식장","서울","강동구",840000,960000,96000,null,0],["서울좋은병원장례식장","서울","강북구",630000,1250000,90000,300000,0],["대한병원장례식장","서울","강북구",250000,900000,90000,300000,0],["이대서울병원장례식장","서울","강서구",1080000,4080000,96000,100000,0],["강서개화장례식장","서울","강서구",460000,780000,144000,350000,0],["강서장례식장","서울","강서구",600000,960000,120000,200000,0],["우신장례식장(정겨운)","서울","관악구",816000,816000,192000,null,0],["건국대학교병원장례식장","서울","광진구",648000,1440000,84000,null,0],["혜민병원장례식장","서울","광진구",480000,960000,96000,400000,0],["고려대구로병원장례식장","서울","구로구",672000,2760000,120000,200000,0],["구로성심병원장례식장","서울","구로구",600000,600000,120000,300000,0],["쉴낙원 서울제중장례식장","서울","구로구",720000,1160000,180000,null,0],["쉴낙원 서울장례식장","서울","금천구",1380000,1930000,120000,400000,0],["독산장례식장","서울","금천구",600000,720000,216000,null,1],["원자력병원장례식장","서울","노원구",552000,1080000,72000,280000,0],["인제대학교 상계백병원장례식장","서울","노원구",840000,1680000,120000,400000,0],["노원을지대학교병원장례식장","서울","노원구",480000,1560000,84000,400000,0],["더조은요양병원장례식장(더조은장례식장)","서울","노원구",700000,900000,96000,400000,0],["태릉성심장례식장","서울","노원구",720000,840000,96000,400000,1],["한일병원장례식장","서울","도봉구",null,null,null,null,0],["경희의료원장례식장","서울","동대문구",684000,1968000,84000,null,0],["서울특별시 동부병원장례식장","서울","동대문구",120000,411300,62300,250000,0],["삼육서울병원장례식장(추모관)","서울","동대문구",624000,2904000,84000,200000,0],["코리아병원장례식장","서울","동대문구",456000,900000,84000,null,0],["중앙대학교병원장례식장","서울","동작구",1080000,2256000,96000,null,0],["서울특별시 보라매병원장례식장","서울","동작구",239000,880700,130350,250000,0],["신촌세브란스병원장례식장","서울","서대문구",600000,5740800,108000,150000,0],["동신병원장례식장","서울","서대문구",600000,792000,96000,400000,1],["서울성모장례식장","서울","서초구",660000,5052000,96000,400000,0],["한양대학교병원장례식장","서울","성동구",636000,2730000,79200,400000,0],["고려대학교안암병원장례식장","서울","성북구",888000,3960000,120000,200000,0],["뉴타운장례식장","서울","성북구",null,null,null,null,0],["서울아산병원장례식장","서울","송파구",740000,4890000,88800,450000,0],["경찰병원장례식장","서울","송파구",458400,1044000,72000,350000,0],["이대목동병원장례식장","서울","양천구",984000,2520000,96000,100000,0],["홍익병원장례식장","서울","양천구",432000,576000,120000,400000,1],["메디힐병원장례식장","서울","양천구",320000,1200000,84000,300000,0],["양천효병원장례식장","서울","양천구",360000,720000,96000,300000,0],["여의도성모장례식장","서울","영등포구",948000,3204000,96000,100000,0],["교원예움 서서울장례식장","서울","영등포구",600000,1800000,144000,null,0],["영등포장례식장","서울","영등포구",600000,1320000,120000,200000,1],["신화장례식장","서울","영등포구",720000,1200000,null,300000,1],["성애장례식장","서울","영등포구",900000,1100000,144000,400000,0],["한강성심병원장례식장","서울","영등포구",408000,1680000,144000,300000,0],["복지장례문화원","서울","영등포구",600000,1512000,100800,400000,0],["순천향서울장례식장","서울","용산구",672000,2640000,96000,100000,0],["가톨릭대학교 은평성모장례식장","서울","은평구",984000,3480000,96000,400000,0],["청구성심병원장례식장","서울","은평구",500000,800000,100000,null,0],["은평요양병원장례식장","서울","은평구",500000,1500000,120000,400000,0],["서울대학교병원장례식장","서울","종로구",450000,3550000,84000,null,0],["서울적십자병원장례식장","서울","종로구",576000,1296000,96000,null,0],["국립중앙의료원장례식장","서울","중구",288000,1200000,72000,250000,0],["서울특별시 서울의료원장례식장","서울","중랑구",480000,1152000,72000,250000,1],["면목녹색병원장례식장","서울","중랑구",960000,960000,240000,null,1],["경기도의료원 의정부병원장례식장","경기","의정부시",432000,600000,84000,300000,0],["보람의정부장례식장","경기","의정부시",420000,2850000,120000,300000,1],["연세장례식장","경기","의정부시",960000,1920000,240000,null,0],["의정부백병원장례식장","경기","의정부시",360000,1080000,240000,400000,1],["의정부시민장례식장","경기","의정부시",400000,1800000,168000,400000,0],["의정부을지대학교병원장례식장","경기","의정부시",350400,2700000,84000,300000,1],["의정부장례예식장","경기","의정부시",528000,1200000,100000,300000,1],["중앙병원장례식장","경기","의정부시",null,null,null,null,0],["추병원장례식장","경기","의정부시",384000,528000,192000,null,1],["가평군농협효문화센터","경기","가평군",null,null,null,null,0],["가평연새장례식장","경기","가평군",500000,500000,100000,300000,0],["국민건강보험공단일산병원장례식장","경기","고양시",780000,1068000,96000,null,0],["동국대학교일산장례식장","경기","고양시",552000,2736000,192000,300000,0],["베스트장례식장","경기","고양시",600000,1080000,72000,400000,0],["쉴낙원 일산장례식장","경기","고양시",650000,1200000,180000,350000,0],["원당장례식장","경기","고양시",600000,1200000,72000,200000,0],["일산백장례서비스","경기","고양시",972000,1380000,96000,400000,0],["일산복음병원장례식장","경기","고양시",720000,1680000,96000,200000,1],["헤븐앤어스","경기","고양시",528000,1440000,96000,400000,0],["광명성애병원장례식장","경기","광명시",600000,1100000,180000,200000,0],["예지원장례식장","경기","광명시",700000,1000000,180000,null,0],["중앙대학교광명병원장례식장","경기","광명시",1050000,1700000,96000,null,0],["SRC장례식장","경기","광주시",500000,1500000,80000,400000,0],["경안장례식장","경기","광주시",430000,1000000,null,300000,0],["곤지암농협장례문화원","경기","광주시",480000,840000,84000,null,0],["곤지암장례식장","경기","광주시",650000,1000000,null,null,0],["오포장례식장","경기","광주시",570000,1000000,100000,300000,0],["성림녹색장례식장","경기","구리시",250000,1600000,150000,300000,0],["윤서병원장례식장","경기","구리시",360000,1320000,150000,null,0],["한양대학교구리병원장례식장","경기","구리시",600000,960000,168000,null,0],["산본장례식장","경기","군포시",600000,1080000,144000,300000,1],["지샘병원장례식장","경기","군포시",1600000,1980000,180000,300000,0],["뉴고려병원장례식장","경기","김포시",1200000,1440000,96000,300000,1],["마송장례식장","경기","김포시",960000,1320000,108000,250000,1],["쉴낙원 김포장례식장","경기","김포시",780000,1980000,180000,350000,0],["아너스힐병원장례식장","경기","김포시",600000,1200000,70000,null,0],["우리병원장례예식장","경기","김포시",450000,1200000,120000,null,0],["나눔병원장례식장","경기","남양주시",500000,750000,120000,null,0],["남양주장례식장","경기","남양주시",600000,1100000,170000,null,0],["남양주한양병원장례식장","경기","남양주시",600000,1200000,120000,400000,1],["남양주혜성병원장례식장","경기","남양주시",400000,700000,120000,400000,0],["백년장례문화원","경기","남양주시",450000,1100000,120000,350000,0],["원병원장례식장","경기","남양주시",480000,960000,120000,200000,0],["동두천이담장례식장","경기","동두천시",240000,960000,120000,300000,1],["동두천장례식장","경기","동두천시",600000,600000,120000,null,1],["동두천중앙성모장례식장","경기","동두천시",720000,840000,120000,300000,1],["예드림장례식장","경기","동두천시",720000,1080000,140000,300000,1],["뉴대성병원장례식장","경기","부천시",680000,1300000,120000,null,0],["다니엘병원장례식장","경기","부천시",720000,1080000,120000,null,0],["부천성모장례식장","경기","부천시",564000,2388000,96000,null,0],["부천시민장례식장","경기","부천시",480000,1080000,96000,null,1],["부천장례식장","경기","부천시",600000,1900000,95000,null,0],["세종병원장례식장","경기","부천시",504000,2040000,168000,400000,0],["순천향부천장례식장","경기","부천시",600000,2160000,96000,200000,0],["휴앤유병원장례식장","경기","부천시",680000,950000,120000,null,0],["분당서울대학교병원장례식장","경기","성남시",504000,1656000,null,100000,0],["분당제생병원장례식장","경기","성남시",480000,1656000,120000,400000,1],["분당차병원장례식장","경기","성남시",500000,1250000,72000,400000,0],["성남시의료원장례식장","경기","성남시",360000,1080000,60000,null,1],["성남시장례협동조합","경기","성남시",210000,480000,45000,300000,1],["성남중앙병원장례식장","경기","성남시",null,null,95000,null,0],["성모장례식장","경기","성남시",480000,600000,120000,null,0],["태평서울병원소망장례식장","경기","성남시",288000,528000,120000,null,1],["경기도의료원 수원병원장례식장","경기","수원시",260000,840000,84000,300000,0],["동수원장례식장","경기","수원시",480000,1200000,120000,400000,0],["성빈센트병원장례식장","경기","수원시",624000,1440000,96000,400000,0],["수원덕산병원장례식장","경기","수원시",550000,1800000,96000,400000,0],["수원시연화장장례식장","경기","수원시",100000,1000000,45000,100000,0],["수원요양병원장례식장","경기","수원시",720000,1824000,96000,400000,0],["아주대학교병원장례식장","경기","수원시",600000,3984000,108000,400000,0],["중앙병원장례식장","경기","수원시",null,null,null,null,0],["한독병원장례식장","경기","수원시",500000,600000,60000,300000,0],["센트럴병원장례식장","경기","시흥시",600000,1200000,144000,300000,0],["시화병원장례식장","경기","시흥시",672000,1440000,120000,100000,0],["시흥누리병원장례식장","경기","시흥시",396000,936000,144000,null,0],["시흥우리장례식장","경기","시흥시",800000,1000000,150000,null,0],["시흥장례원","경기","시흥시",480000,1176000,120000,null,0],["신천연합병원장례식장","경기","시흥시",600000,1080000,120000,300000,1],["신천제일병원장례식장","경기","시흥시",600000,800000,100000,null,0],["고려대안산병원장례식장","경기","안산시",720000,1992000,120000,200000,0],["국화향기","경기","안산시",720000,1200000,60000,null,0],["단원병원장례문화원","경기","안산시",660000,1320000,120000,null,0],["동안산병원장례식장","경기","안산시",600000,840000,120000,300000,1],["사랑의병원장례식장","경기","안산시",840000,1200000,120000,null,1],["세화병원장례식장","경기","안산시",199992,600000,96000,400000,1],["안산시민장례문화원","경기","안산시",768000,1080000,120000,400000,1],["안산온누리병원장례식장","경기","안산시",600000,600000,120000,400000,1],["안산장례식장","경기","안산시",792000,1176000,90000,400000,1],["안산중앙요양병원장례식장","경기","안산시",720000,960000,120000,300000,1],["코스모스제일장례식장","경기","안산시",500000,1500000,120000,200000,0],["한도병원장례식장","경기","안산시",480000,960000,120000,500000,1],["한사랑병원장례문화센타","경기","안산시",432000,960000,240000,400000,0],["경기도의료원 안성병원장례식장","경기","안성시",360000,840000,84000,null,1],["공도장례식장(영화원)","경기","안성시",600000,1200000,120000,300000,1],["도민장례식장","경기","안성시",600000,1080000,96000,300000,0],["동인병원장례식장","경기","안성시",720000,960000,120000,300000,0],["동일죽장례식장","경기","안성시",600000,912000,70000,300000,0],["성혜원장례식장","경기","안성시",480000,840000,null,300000,1],["샘안양병원장례식장","경기","안양시",1050000,1550000,180000,null,0],["안양메트로병원장례식장","경기","안양시",1080000,1992000,168000,null,1],["안양쉴낙원장례식장","경기","안양시",850000,2350000,180000,null,0],["안양장례식장","경기","안양시",720000,2352000,144000,null,0],["광적장례식장","경기","양주시",null,null,120000,150000,0],["양주소망장례식장","경기","양주시",600000,840000,192000,350000,1],["양주예쓰병원장례식장","경기","양주시",600000,720000,120000,250000,1],["양주장례문화원","경기","양주시",900000,1500000,168000,400000,1],["양주한국병원장례문화원","경기","양주시",800000,1400000,240000,300000,0],["큰길장례문화원","경기","양주시",1224000,1728000,168000,500000,1],["회천농협장례문화원","경기","양주시",480000,912000,120000,300000,1],["별그리다(사담재)","경기","양평군",1200000,1200000,72000,null,1],["양서농협장례문화원","경기","양평군",500000,1900000,200000,400000,0],["양수삼성장례식장","경기","양평군",null,null,192000,null,0],["양평갈월장례식장","경기","양평군",1400000,1400000,240000,300000,0],["양평병원장례식장","경기","양평군",800000,800000,120000,null,0],["양평장례식장","경기","양평군",null,null,120000,300000,0],["용문장례식장","경기","양평군",1200000,1200000,150000,300000,0],["효병원장례식장","경기","양평군",690000,960000,120000,null,0],["가남베스트장례식장","경기","여주시",432000,720000,72000,300000,1],["세종여주병원장례식장","경기","여주시",600000,840000,120000,400000,0],["여주국빈장례식장","경기","여주시",432000,1824000,120000,null,1],["여주시민장례문화원","경기","여주시",840000,1080000,120000,null,1],["여주장례식장","경기","여주시",600000,1200000,120000,350000,0],["연천군보건의료원장례식장","경기","연천군",130000,325000,100000,300000,0],["전곡효사랑병원장례식장","경기","연천군",250000,450000,100000,300000,0],["쉴낙원 오산동탄장례식장","경기","오산시",890000,1540000,180000,350000,0],["오산장례문화원","경기","오산시",400000,1350000,90000,300000,0],["오산한국병원장례식장","경기","오산시",550000,960000,120000,150000,0],["기흥장례식장","경기","용인시",450000,1104000,90000,300000,0],["다보스병원장례식장","경기","용인시",480000,1440000,150000,300000,1],["보정장례식장","경기","용인시",780000,1200000,120000,300000,0],["쉴낙원 경기장례식장","경기","용인시",980000,3480000,180000,450000,0],["연세대학교 용인장례식장","경기","용인시",1008000,3408000,108000,null,0],["용인서울병원장례식장","경기","용인시",720000,960000,120000,null,0],["용인시민장례문화원","경기","용인시",624000,1176000,168000,400000,1],["용인제일메디장례식장","경기","용인시",420000,1320000,120000,300000,0],["용인평온의숲장례식장","경기","용인시",100000,300000,100000,300000,0],["다사랑중앙병원장례식장","경기","의왕시",360000,360000,120000,null,1],["시티병원장례식장","경기","의왕시",null,null,null,null,0],["경기도의료원 이천병원장례식장","경기","이천시",432000,1440000,84000,300000,1],["송산장례식장","경기","이천시",600000,1200000,120000,300000,1],["장호원장례식장","경기","이천시",600000,720000,120000,300000,0],["하늘공원장례식장","경기","이천시",720000,720000,72000,300000,0],["효자원장례식장","경기","이천시",648000,1656000,72000,300000,1],["경기도의료원 파주병원장례식장","경기","파주시",600000,960000,84000,null,0],["광탄현대병원장례식장","경기","파주시",600000,960000,96000,300000,1],["교하장례식장","경기","파주시",600000,792000,120000,300000,1],["메디인병원장례식장","경기","파주시",300000,1200000,120000,300000,0],["문산장례문화원","경기","파주시",504000,1440000,100000,400000,0],["쉴낙원 파주운정장례식장","경기","파주시",432000,1200000,180000,350000,0],["예담장례식장","경기","파주시",720000,1080000,120000,400000,1],["파주보람장례식장","경기","파주시",720000,1260000,80000,300000,1],["파주한빛병원장례식장","경기","파주시",300000,1140000,96000,300000,1],["한사랑요양병원장례식장","경기","파주시",840000,960000,96000,300000,0],["교원예움 평택장례식장","경기","평택시",552000,1200000,120000,null,0],["금성장례식장","경기","평택시",600000,1200000,72000,400000,0],["농협연합장례식장","경기","평택시",null,null,null,null,0],["서정리장례식장","경기","평택시",528000,1200000,90000,300000,0],["송탄장례식장","경기","평택시",480000,720000,120000,250000,1],["송탄중앙병원장례식장","경기","평택시",400000,800000,120000,300000,0],["안중장례문화센타","경기","평택시",480000,840000,72000,300000,0],["제일장례식장","경기","평택시",null,null,null,null,0],["중앙장례식장","경기","평택시",null,null,null,null,0],["평택이편안장례문화원","경기","평택시",384000,384000,120000,300000,0],["경기도의료원 포천병원장례식장","경기","포천시",360000,840000,84000,300000,0],["관인농협장례식장","경기","포천시",600000,840000,108000,300000,0],["금강산장례문화원","경기","포천시",350000,800000,120000,350000,0],["메디힐장례식장","경기","포천시",600000,800000,null,300000,0],["영북농협장례식장","경기","포천시",720000,720000,108000,null,1],["포천우리병원장례식장","경기","포천시",150000,1440000,120000,300000,0],["포천장례문화원","경기","포천시",600000,800000,117000,null,0],["하남시 마루공원장례식장","경기","하남시",150000,1040000,48000,250000,0],["교원예움 화성장례식장","경기","화성시",1080000,1320000,192000,null,1],["봉담장례문화원","경기","화성시",290000,1080000,120000,300000,0],["송산장례문화원","경기","화성시",800000,1200000,180000,400000,0],["원광종합병원장례식장","경기","화성시",480000,1200000,120000,300000,0],["조암장례식장","경기","화성시",240000,1440000,108000,350000,0],["하늘가장례식장","경기","화성시",480000,1440000,120000,null,0],["화성유일병원장례식장","경기","화성시",960000,1320000,192000,300000,1],["화성중앙종합병원장례식장","경기","화성시",360000,720000,120000,300000,1],["화성함백산장례식장","경기","화성시",150000,400000,45000,300000,0],["화성현대장례문화원","경기","화성시",380000,1360000,100000,null,0],["효원장례문화센타","경기","화성시",800000,1500000,120000,500000,0]];
+
     var CALC_PRODUCT = {
       mobinso: { name: "무빈소 장례", badge: "무빈소 추천", price: 990000, label: "99만원", selectVal: "무빈소 장례 (99만원)" },
       family: { name: "가족형", badge: "가족형 추천", price: 1900000, label: "190만원", selectVal: "가족형 (190만원)" },
@@ -4328,16 +5066,30 @@
       premium: { name: "고급형", badge: "고급형 추천", price: 3500000, label: "350만원", selectVal: "고급형 (350만원)" },
       top: { name: "최고급형", badge: "최고급형 추천", price: 4900000, label: "490만원", selectVal: "최고급형 (490만원)" }
     };
-    var CALC_REGION_DELTA = { "서울": 800000, "경기": 0, "인천": -200000 };
-    var CALC_HALL_BASE = {
-      "가족장": { g50: 2200000, g100: 3200000, g200: 4300000 },
-      "일반장": { g50: 3000000, g100: 4000000, g200: 5800000 }
-    };
-    var CALC_MOBINSO_COST = { "서울": 800000, "경기": 650000, "인천": 600000 };
     var calcState = { region: "경기", type: "일반장", guests: "g100" };
+    var calcAnim = { raf: 0, timers: [], running: false };
+    var calcHallFilter = "";
+    var calcHallSortMode = "binsoAsc";
+    var CALC_AN_MS = 2300;
+
+    function calcStats() {
+      return EHANEUL_STATS[calcState.region === "인천" ? "전체" : calcState.region];
+    }
+
+    function calcScopeName() {
+      return calcState.region === "인천" ? "서울·경기" : calcState.region;
+    }
+
+    function calcGuestsCount() {
+      return calcState.guests === "g50" ? 50 : (calcState.guests === "g200" ? 200 : 100);
+    }
+
+    function calcGuestsLabel() {
+      return calcState.guests === "g50" ? "50명 이하" : (calcState.guests === "g200" ? "200명+" : "100명 안팎");
+    }
 
     function calcManwon(amount) {
-      var man = Math.round((amount / 10000) * 10) / 10;
+      var man = Math.round(amount / 10000);
       return man.toLocaleString("ko-KR") + "만원";
     }
 
@@ -4345,41 +5097,263 @@
       return "약 " + amount.toLocaleString("ko-KR") + "원";
     }
 
+    function calcWonNum(n) {
+      return n ? Number(n).toLocaleString("ko-KR") + "원" : "미공개";
+    }
+
     function getCalcQuote() {
+      var s = calcStats();
+      var product;
       if (calcState.type === "무빈소") {
-        var mobinso = CALC_PRODUCT.mobinso;
-        var extra = CALC_MOBINSO_COST[calcState.region];
-        return {
-          product: mobinso,
-          total: mobinso.price + extra,
-          hallText: "화장·운구·안치 등 실비 약 " + calcManwon(extra)
-        };
-      }
-      var key;
-      if (calcState.type === "가족장") {
-        key = calcState.guests === "g50" ? "family" : "general";
+        product = CALC_PRODUCT.mobinso;
+      } else if (calcState.type === "가족장") {
+        product = calcState.guests === "g50" ? CALC_PRODUCT.family : CALC_PRODUCT.general;
       } else {
-        key = calcState.guests === "g200" ? "premium" : "general";
+        product = calcState.guests === "g200" ? CALC_PRODUCT.premium : CALC_PRODUCT.general;
       }
-      var product = CALC_PRODUCT[key];
-      var hall = CALC_HALL_BASE[calcState.type][calcState.guests] + (CALC_REGION_DELTA[calcState.region] || 0);
+      var guests = calcState.type === "무빈소" ? 0 : calcGuestsCount();
+      var binsoDays = calcState.type === "일반장" ? 2 : (calcState.type === "가족장" ? 1 : 0);
+      var anzhiDays = calcState.type === "가족장" ? 2 : 3;
+      var binso = (s.medBinsoMin || 0) * binsoDays;
+      var anzhi = (s.medAnzhiDay || 0) * anzhiDays;
+      var yeom = s.medYeom || 0;
+      var mealEach = s.medMealPerPerson || 0;
+      var meal = mealEach * guests;
+      var hall = Math.round((binso + anzhi + yeom + meal) / 10000) * 10000;
       return {
-        product: product,
-        total: product.price + hall,
-        hallText: "장례식장(빈소·식대 등) 약 " + calcManwon(hall)
+        product: product, stats: s, guests: guests, mealEach: mealEach,
+        binsoDays: binsoDays, anzhiDays: anzhiDays,
+        binso: binso, anzhi: anzhi, yeom: yeom, meal: meal,
+        hall: hall, total: product.price + hall
       };
     }
 
-    function renderCalculator() {
-      var quote = getCalcQuote();
-      var badgeEl = document.getElementById("calcBadge");
-      var totalEl = document.getElementById("calcTotal");
-      var breakdownEl = document.getElementById("calcBreakdown");
-      if (badgeEl) badgeEl.textContent = quote.product.badge;
-      if (totalEl) totalEl.textContent = calcWon(quote.total);
-      if (breakdownEl) {
-        breakdownEl.textContent = "나래의전 상조 " + quote.product.label + " + " + quote.hallText;
+    function calcRegionFacilities() {
+      var reg = calcState.region;
+      return EHANEUL_PRICES.filter(function (r) {
+        var okReg = reg === "인천" ? true : r[1] === reg;
+        return okReg && (r[3] || r[5] || r[6]);
+      });
+    }
+
+    function calcEscapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function renderCalcHallList() {
+      var listEl = document.getElementById("calcHallList");
+      if (!listEl) return;
+      var all = calcRegionFacilities();
+      var arr = all.slice();
+      var query = (calcHallFilter || "").trim().toLowerCase();
+      if (query) {
+        arr = arr.filter(function (r) {
+          return (r[0] + " " + r[2]).toLowerCase().indexOf(query) !== -1;
+        });
       }
+      if (calcHallSortMode === "binsoAsc") {
+        arr.sort(function (a, b) { return (a[3] || 9e15) - (b[3] || 9e15) || a[0].localeCompare(b[0], "ko"); });
+      } else if (calcHallSortMode === "binsoDesc") {
+        arr.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0) || a[0].localeCompare(b[0], "ko"); });
+      } else {
+        arr.sort(function (a, b) { return a[0].localeCompare(b[0], "ko"); });
+      }
+      var countEl = document.getElementById("calcCompareCount");
+      if (countEl) countEl.textContent = all.length + "곳";
+      var noteEl = document.getElementById("calcCompareNote");
+      if (noteEl) {
+        var excluded = calcStats().total - all.length;
+        noteEl.innerHTML = "빈소 1일은 가장 저렴한 호실 기준이며, 시간당 공개된 요금은 24시간으로 환산했습니다. 공개가격이 없거나 동명 장례식장과 행이 섞인 " + excluded +
+          "곳은 거짓 수치를 피하기 위해 제외했습니다. 출처: <a href=\"" + EHANEUL_META.sourceUrl + "\" target=\"_blank\" rel=\"noopener\">" + calcEscapeHtml(EHANEUL_META.source) + "</a>";
+      }
+      if (!arr.length) {
+        listEl.innerHTML = '<li class="calc-compare-empty">검색 결과가 없습니다.</li>';
+        return;
+      }
+      listEl.innerHTML = arr.map(function (r) {
+        var binso = r[3] ? Number(r[3]).toLocaleString("ko-KR") + "원/일" + (r[7] ? "(24h환산)" : "") : "미공개";
+        var anzhi = r[5] ? Number(r[5]).toLocaleString("ko-KR") + "원/일" : "미공개";
+        var yeom = r[6] ? Number(r[6]).toLocaleString("ko-KR") + "원" : "미공개";
+        return '<li class="calc-hall-row">' +
+          '<div class="calc-hall-main"><strong>' + calcEscapeHtml(r[0]) + '</strong><span>' + calcEscapeHtml(r[2]) + '</span></div>' +
+          '<div class="calc-hall-prices">' +
+          '<span class="calc-hp' + (r[3] ? '' : ' is-na') + '"><em>빈소</em>' + binso + '</span>' +
+          '<span class="calc-hp' + (r[5] ? '' : ' is-na') + '"><em>안치</em>' + anzhi + '</span>' +
+          '<span class="calc-hp' + (r[6] ? '' : ' is-na') + '"><em>염습</em>' + yeom + '</span>' +
+          '</div></li>';
+      }).join("");
+    }
+
+    function renderCalcResult() {
+      var q = getCalcQuote();
+      var s = q.stats;
+      var scope = calcScopeName();
+
+      var summaryEl = document.getElementById("calcSummary");
+      if (summaryEl) {
+        summaryEl.textContent = calcState.type === "무빈소"
+          ? calcState.region + " · 무빈소 · 조문객 구분 없음"
+          : calcState.region + " · " + calcState.type + " · " + calcGuestsLabel();
+      }
+      var badgeEl = document.getElementById("calcBadge");
+      if (badgeEl) badgeEl.textContent = q.product.badge;
+      var totalEl = document.getElementById("calcTotal");
+      if (totalEl) totalEl.textContent = calcWon(q.total);
+      var breakdownEl = document.getElementById("calcBreakdown");
+      if (breakdownEl) {
+        breakdownEl.innerHTML = "나래의전 상조 <strong>" + q.product.label + "</strong> + 장례식장 예상 " + calcManwon(q.hall);
+      }
+
+      var mealPct = s.total ? Math.round((s.withMealPerPerson / s.total) * 100) : 0;
+      var factorsEl = document.getElementById("calcFactors");
+      if (factorsEl) {
+        factorsEl.innerHTML =
+          '<div class="calc-factor"><span>빈소 1일 중앙값</span><strong>' + calcWonNum(s.medBinsoMin) + '</strong><small>' + scope + ' ' + s.withBinso + '곳 공개 · 최저 호실 기준</small></div>' +
+          '<div class="calc-factor"><span>안치 1일 중앙값</span><strong>' + calcWonNum(s.medAnzhiDay) + '</strong><small>' + scope + ' ' + s.withAnzhi + '곳 공개</small></div>' +
+          '<div class="calc-factor"><span>염습·입관 중앙값</span><strong>' + calcWonNum(s.medYeom) + '</strong><small>' + scope + ' ' + s.withYeom + '곳 공개</small></div>' +
+          '<div class="calc-factor"><span>1인 식대 추정 (밥+국)</span><strong>' + calcWonNum(s.medMealPerPerson) + '</strong><small>1인 단가 공개 ' + s.withMealPerPerson + '/' + s.total + '곳(' + mealPct + '%)</small></div>';
+      }
+
+      var formulaEl = document.getElementById("calcFormula");
+      if (formulaEl) {
+        var parts = [];
+        if (q.binsoDays) parts.push("빈소 " + q.binsoDays + "일");
+        parts.push("안치 " + q.anzhiDays + "일");
+        parts.push("염습·입관 1회");
+        if (q.guests) parts.push("식대 " + q.guests + "명");
+        var text = "<strong>계산식</strong> · " + scope + " 공개가격 중앙값으로 " + parts.join(" + ") + ". ";
+        if (q.guests) {
+          text += "밥·국 1인 단가가 함께 공개된 곳은 " + s.withMealPerPerson + "곳(" + mealPct + "%)이며, 식대가 공개되지 않은 곳은 " + scope + " 1인 식대 중앙값으로 추정했습니다.";
+        } else {
+          text += "무빈소는 빈소·식대 없이 안치·염습 최소 실비만 반영했습니다.";
+        }
+        formulaEl.innerHTML = text;
+      }
+      var tierEl = document.getElementById("calcTierNote");
+      if (tierEl) tierEl.textContent = "고급형 350만원 · 최고급형 490만원 · 실제 요금은 선택하신 장례식장에 따라 달라집니다.";
+
+      var titleEl = document.getElementById("calcCompareTitle");
+      if (titleEl) {
+        titleEl.textContent = (calcState.region === "인천" ? "서울·경기 참고" : calcState.region) + " 장례식장 공개가격 비교표 보기";
+      }
+      renderCalcHallList();
+    }
+
+    function clearCalcAnim() {
+      if (calcAnim.raf) cancelAnimationFrame(calcAnim.raf);
+      calcAnim.timers.forEach(function (t) { clearTimeout(t); });
+      calcAnim.raf = 0;
+      calcAnim.timers = [];
+      calcAnim.running = false;
+    }
+
+    function showCalcView(viewId) {
+      ["calcSetup", "calcAnalyzing", "calcResultView"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.hidden = id !== viewId;
+      });
+    }
+
+    function buildCalcAnalyzing() {
+      var s = calcStats();
+      var isIncheon = calcState.region === "인천";
+      var regionText = calcScopeName();
+
+      var titleEl = document.getElementById("calcAnTitle");
+      if (titleEl) {
+        titleEl.innerHTML = isIncheon
+          ? "<em>" + regionText + " 240곳</em> 참고 공개가격을 비교하고 있어요"
+          : "<em>" + calcState.region + "</em> 장례식장 공개가격을 모으고 있어요";
+      }
+      var counterEl = document.getElementById("calcCounter");
+      if (counterEl) counterEl.textContent = "0";
+      var totalEl = document.getElementById("calcCountTotal");
+      if (totalEl) totalEl.textContent = s.total + (isIncheon ? "곳 참고 시세 비교" : "곳 살펴봄");
+      var subEl = document.getElementById("calcAnSub");
+      if (subEl) subEl.textContent = "빈소·안치·염습 공개가격 " + s.itemCount + "건 비교";
+
+      var step1 = document.getElementById("calcStep1Text");
+      if (step1) step1.textContent = isIncheon ? "서울·경기 240곳 참고 공개 가격 모으기" : calcState.region + " 장례식장 공개 가격 모으기";
+      var step2 = document.getElementById("calcStep2Text");
+      if (step2) {
+        step2.textContent = calcState.type === "무빈소"
+          ? "빈소 없이 안치·염습 최소 실비 반영"
+          : "조문객 " + calcGuestsLabel() + "에 맞는 빈소·식대 반영";
+      }
+      ["calcStep1", "calcStep2", "calcStep3"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove("is-on");
+      });
+
+      // 실제 정제 데이터만 롤링 (가격이 확인된 장례식장)
+      var rows = calcRegionFacilities().filter(function (r) { return !!r[3]; });
+      rows.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0) || a[0].localeCompare(b[0], "ko"); });
+      rows = rows.slice(0, 30);
+      if (rows.length) {
+        var half = rows.map(function (r) {
+          var price = "빈소 " + Number(r[3]).toLocaleString("ko-KR") + "원/일" + (r[7] ? "(24h환산)" : "");
+          return '<div class="calc-an-row"><span>' + calcEscapeHtml(r[0]) + '</span><span>' + price + '</span></div>';
+        }).join("");
+        var track = document.getElementById("calcTickerTrack");
+        if (track) track.innerHTML = half + half;
+      }
+    }
+
+    function startCalcAnalysis() {
+      clearCalcAnim();
+      showCalcView("calcAnalyzing");
+      buildCalcAnalyzing();
+      calcAnim.running = true;
+
+      var target = calcStats().total;
+      var counterEl = document.getElementById("calcCounter");
+      var progressEl = document.getElementById("calcProgressBar");
+      var countMs = 1750;
+      var startTs = null;
+
+      function frame(ts) {
+        if (startTs === null) startTs = ts;
+        var elapsed = ts - startTs;
+        var p = Math.min(elapsed / countMs, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        if (counterEl) counterEl.textContent = String(Math.round(target * eased));
+        if (progressEl) progressEl.style.width = Math.min((elapsed / CALC_AN_MS) * 100, 100) + "%";
+        if (elapsed < CALC_AN_MS) {
+          calcAnim.raf = requestAnimationFrame(frame);
+        }
+      }
+      calcAnim.raf = requestAnimationFrame(frame);
+
+      var stepIds = ["calcStep1", "calcStep2", "calcStep3"];
+      [120, 860, 1560].forEach(function (delay, idx) {
+        calcAnim.timers.push(setTimeout(function () {
+          var el = document.getElementById(stepIds[idx]);
+          if (el) el.classList.add("is-on");
+        }, delay));
+      });
+      calcAnim.timers.push(setTimeout(function () { finishCalcAnalysis(); }, CALC_AN_MS));
+    }
+
+    function finishCalcAnalysis() {
+      if (!calcAnim.running) return;
+      clearCalcAnim();
+      var counterEl = document.getElementById("calcCounter");
+      if (counterEl) counterEl.textContent = String(calcStats().total);
+      var progressEl = document.getElementById("calcProgressBar");
+      if (progressEl) progressEl.style.width = "100%";
+      ["calcStep1", "calcStep2", "calcStep3"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add("is-on");
+      });
+      renderCalcResult();
+      showCalcView("calcResultView");
+    }
+
+    function backToCalcSetup() {
+      clearCalcAnim();
+      showCalcView("calcSetup");
     }
 
     function syncGuestRow() {
@@ -4434,12 +5408,25 @@
               b.setAttribute("aria-pressed", on ? "true" : "false");
             });
             if (key === "type") syncGuestRow();
-            renderCalculator();
           });
         });
       });
+      var search = document.getElementById("calcHallSearch");
+      if (search) {
+        search.addEventListener("input", function () {
+          calcHallFilter = search.value;
+          renderCalcHallList();
+        });
+      }
+      var sort = document.getElementById("calcHallSort");
+      if (sort) {
+        sort.addEventListener("change", function () {
+          calcHallSortMode = sort.value;
+          renderCalcHallList();
+        });
+      }
       syncGuestRow();
-      renderCalculator();
+      showCalcView("calcSetup");
     })();
 
     function scrollToTopSmooth() {
