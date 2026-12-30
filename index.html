@@ -196,6 +196,10 @@
       white-space: nowrap;
     }
 
+    .hero p .hero-sub-line {
+      display: block;
+    }
+
     .hero-motto {
       display: flex;
       align-items: center;
@@ -209,6 +213,10 @@
       letter-spacing: -0.01em;
       line-height: 1.5;
       word-break: keep-all;
+    }
+
+    .hero-motto-text {
+      display: inline;
     }
 
     .hero-motto::before,
@@ -3018,8 +3026,8 @@
 
       .hero p {
         margin: 0 auto 16px;
-        font-size: 0.9rem;
-        line-height: 1.55;
+        font-size: clamp(13px, 3.6vw, 15px);
+        line-height: 1.65;
       }
 
       .hero-motto {
@@ -3027,6 +3035,14 @@
         gap: 8px;
         font-size: 0.84rem;
         line-height: 1.45;
+      }
+
+      .hero-motto-text {
+        display: block;
+      }
+
+      .hero-motto-part {
+        display: block;
       }
 
       .hero-actions {
@@ -3072,8 +3088,8 @@
     <div class="hero-inner">
       <span class="eyebrow">NARAE FUNERAL SERVICE</span>
       <h1>가입비 0원 · 월 납입 0원,<br /><span class="hero-gold">무빈소 99만원 정찰제</span></h1>
-      <p>가족장 190만원 · 일반장 260만원 정찰제 · 장례 후 정산<br />미사용 용품 100% 페이백 · <span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</p>
-      <div class="hero-motto">“사랑하는 분의 마지막 길, 정성스럽게 모시겠습니다.”</div>
+      <p><span class="hero-sub-line">가족장 190만원 · 일반장 260만원 정찰제</span><span class="hero-sub-line">장례 후 정산 · 미사용 용품 100% 페이백</span><span class="hero-sub-line"><span class="hero-keep">서울 · 경기 · 인천</span> 24시간 출동</span></p>
+      <div class="hero-motto"><span class="hero-motto-text"><span class="hero-motto-part">“사랑하는 분의 마지막 길,</span> <span class="hero-motto-part">정성스럽게 모시겠습니다.”</span></span></div>
       <div class="hero-actions">
         <a href="tel:16617424" class="btn-gold">1661-7424 바로 연결</a>
         <a href="#consult" class="btn-outline-light">무료 사전 상담</a>
