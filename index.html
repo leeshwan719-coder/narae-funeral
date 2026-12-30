@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="naver-site-verification" content="06bfa86fe811acbf3916e3e7da76077393d3f9ad" />
   <meta name="google-site-verification" content="NJKzFua7AH2tC_E8zCWuU91yZtoP3mPdllYOS-nHz1k" />
-  <meta name="description" content="나래의전 | 쓰지 않은 장례용품 100% 페이백. 정직한 후불제 상조 · 전국 24시간 장례 의전 및 사전 무료 상담." />
+  <meta name="description" content="나래의전 | 서울·경기 243곳 장례식장 24시간 장례지도사 출동·빈소 진행. 가입비·월 납입금 없는 100% 후불제 상조, 쓰지 않은 장례용품 100% 페이백, 무료 사전 상담." />
   <title>나래의전 | 후불제 상조 · 전국 24시간 장례서비스</title>
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
@@ -1353,142 +1353,277 @@
       word-break: keep-all;
     }
 
-    /* Major Funeral Halls (collapsible accordion) */
+    /* Major Funeral Halls (core service section) */
     #halls {
       background: #fbf8f1;
-      padding: 30px 18px 46px;
+      padding: 56px 18px 64px;
       scroll-margin-top: 84px;
     }
 
-    .halls-accordion {
-      max-width: 1080px;
-      margin: 0 auto;
+    .halls-shell {
       background: #fffdf9;
       border: 1px solid #e2d6c1;
       border-top: 4px solid #9f7d43;
-      border-radius: 14px;
-      box-shadow: 0 8px 22px rgba(92, 68, 32, 0.06);
-      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(92, 68, 32, 0.07);
+      padding: 42px 34px 36px;
     }
 
-    .halls-summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 19px 24px;
-      font-family: "Hahmlet", "Noto Serif KR", serif;
-      font-size: 1.06rem;
-      font-weight: 600;
+    .halls-head {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 30px;
+    }
+
+    .halls-head .eyebrow {
+      color: #9e8254;
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+
+    .halls-head h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+      font-weight: 700;
       color: #1c1610;
-      letter-spacing: -0.01em;
-      line-height: 1.5;
+      line-height: 1.36;
       word-break: keep-all;
-      user-select: none;
     }
 
-    .halls-summary::-webkit-details-marker {
-      display: none;
+    .halls-title-gold {
+      color: #7d5e2a;
     }
 
-    .halls-summary::marker {
-      content: "";
+    .halls-lead {
+      margin: 0 auto 18px;
+      max-width: 780px;
+      font-size: 0.98rem;
+      color: #3a3127;
+      line-height: 1.78;
+      word-break: keep-all;
     }
 
-    .halls-summary:hover .halls-summary-toggle,
-    .halls-summary:focus-visible .halls-summary-toggle {
-      background: #efe4cf;
+    .halls-lead strong {
+      color: #1c1610;
+      font-weight: 700;
     }
 
-    .halls-summary:focus-visible {
-      outline: 2px solid #9f7d43;
-      outline-offset: -2px;
-    }
-
-    .halls-summary-title {
+    .halls-service {
+      list-style: none;
+      margin: 0 auto 20px;
+      padding: 0;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 auto;
-      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .halls-summary-arrow {
-      flex-shrink: 0;
-      display: inline-block;
-      color: #9f7d43;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease;
-    }
-
-    details[open] > .halls-summary .halls-summary-arrow {
-      transform: rotate(90deg);
-    }
-
-    .halls-summary-sub {
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: #7a6a54;
-      white-space: nowrap;
-    }
-
-    .halls-summary-toggle {
-      flex-shrink: 0;
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-      font-size: 0.82rem;
+    .halls-service li {
+      padding: 6px 13px;
+      background: #f4efe6;
+      border: 1px solid #dcc9a4;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #7d5e2a;
-      background: #f3ebdb;
-      border: 1px solid #d8c39b;
-      border-radius: 999px;
-      padding: 5px 13px;
+      line-height: 1.4;
       white-space: nowrap;
-      transition: background 0.15s ease;
     }
 
-    details[open] > .halls-summary .halls-summary-toggle .when-closed {
+    .halls-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+
+    .halls-stat {
+      background: #fbf7ee;
+      border: 1px solid #e6d9c0;
+      border-radius: 12px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .halls-stat strong {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #7d5e2a;
+      line-height: 1.2;
+    }
+
+    .halls-stat span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5c5348;
+      line-height: 1.4;
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    .halls-stat--total {
+      background: #927038;
+      border-color: #927038;
+    }
+
+    .halls-stat--total strong,
+    .halls-stat--total span {
+      color: #fff;
+    }
+
+    .halls-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .halls-cta .btn-gold {
+      padding: 13px 24px;
+    }
+
+    .halls-cta-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #7d5e2a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 10px 4px;
+    }
+
+    .halls-tools {
+      max-width: 720px;
+      margin: 0 auto 8px;
+    }
+
+    .halls-search-box {
+      position: relative;
+    }
+
+    .halls-search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: #9e8254;
+      pointer-events: none;
+    }
+
+    .halls-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .halls-search-input {
+      width: 100%;
+      padding: 15px 48px 15px 48px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1c1610;
+      background: #fffdf9;
+      border: 1.5px solid #d8c39b;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(92, 68, 32, 0.04);
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .halls-search-input::placeholder {
+      color: #8a7a63;
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    .halls-search-input:focus {
+      outline: none;
+      border-color: #9f7d43;
+      box-shadow: 0 0 0 3px rgba(159, 125, 67, 0.18);
+    }
+
+    .halls-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: #f1e7d5;
+      color: #7d5e2a;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .halls-search-clear:hover,
+    .halls-search-clear:focus-visible {
+      background: #e6d7bb;
+    }
+
+    .halls-search-clear[hidden] {
       display: none;
     }
 
-    details:not([open]) > .halls-summary .halls-summary-toggle .when-open {
+    .halls-search-meta {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #7d5e2a;
+      line-height: 1.5;
+    }
+
+    .halls-empty {
+      max-width: 720px;
+      margin: 16px auto 0;
+      padding: 18px 18px;
+      text-align: center;
+      background: #fbf3e4;
+      border: 1px dashed #c9ae7c;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #3a3127;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .halls-empty[hidden] {
       display: none;
     }
 
-    .halls-body {
-      padding: 26px 20px 24px;
-      border-top: 1px solid #e9dfcd;
-      max-height: 300px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      scrollbar-color: #c7ae7c #f5eee0;
+    .halls-group[hidden] {
+      display: none;
     }
 
-    .halls-body::-webkit-scrollbar {
-      width: 8px;
+    .halls-card[hidden] {
+      display: none;
     }
 
-    .halls-body::-webkit-scrollbar-track {
-      background: #f5eee0;
-      border-radius: 999px;
-    }
-
-    .halls-body::-webkit-scrollbar-thumb {
-      background: #c7ae7c;
-      border-radius: 999px;
-      border: 2px solid #f5eee0;
-    }
-
-    .halls-body::-webkit-scrollbar-thumb:hover {
-      background: #ab8c54;
-    }
-
-    .halls-body .section-head {
-      margin-bottom: 26px;
+    .halls-list li[hidden] {
+      display: none;
     }
 
     .halls-grid {
@@ -1635,7 +1770,7 @@
 
     .halls-note {
       max-width: 900px;
-      margin: 24px auto 0;
+      margin: 28px auto 0;
       font-size: 0.8rem;
       color: #66645e;
       line-height: 1.7;
@@ -1651,24 +1786,50 @@
 
     @media (max-width: 640px) {
       #halls {
-        padding: 22px 12px 36px;
+        padding: 36px 12px 44px;
       }
-      .halls-summary {
-        padding: 16px 16px;
-        font-size: 0.98rem;
-        gap: 10px;
+      .halls-shell {
+        padding: 28px 14px 24px;
+        border-radius: 14px;
       }
-      .halls-summary-sub {
-        display: block;
-        margin-top: 2px;
-        font-size: 0.8rem;
+      .halls-head {
+        margin-bottom: 22px;
       }
-      .halls-summary-toggle {
-        padding: 4px 10px;
+      .halls-lead {
+        font-size: 0.93rem;
+        line-height: 1.72;
+      }
+      .halls-stats {
+        gap: 6px;
+      }
+      .halls-stat {
+        padding: 11px 4px 10px;
+      }
+      .halls-stat strong {
+        font-size: 1.12rem;
+      }
+      .halls-stat span {
+        font-size: 0.7rem;
+      }
+      .halls-service li {
         font-size: 0.78rem;
+        padding: 5px 10px;
       }
-      .halls-body {
-        padding: 22px 14px 22px;
+      .halls-search-input {
+        font-size: 0.92rem;
+        padding: 13px 44px 13px 42px;
+      }
+      .halls-search-icon {
+        left: 15px;
+        width: 18px;
+        height: 18px;
+      }
+      .halls-group-title {
+        font-size: 1.1rem;
+        margin: 24px 0 12px;
+      }
+      .halls-group-title small {
+        font-size: 0.78rem;
       }
       .halls-card {
         padding: 22px 16px 20px;
@@ -1686,12 +1847,11 @@
     }
 
     @media (max-width: 380px) {
-      .halls-summary {
-        padding: 14px 12px;
-        gap: 8px;
+      .halls-stat strong {
+        font-size: 1rem;
       }
-      .halls-summary-sub {
-        font-size: 0.74rem;
+      .halls-stat span {
+        font-size: 0.66rem;
       }
     }
   </style>
@@ -1980,21 +2140,41 @@
 
   <section id="halls" aria-labelledby="halls-title">
     <div class="container">
-      <details class="halls-accordion" id="hallsDetails" open>
-        <summary class="halls-summary">
-          <span class="halls-summary-title">
-            <span class="halls-summary-arrow" aria-hidden="true">▸</span>
-            <span class="halls-summary-text">서울 및 경기도 장례식장 안내</span>
-          </span>
-          <span class="halls-summary-toggle" aria-hidden="true"><span class="when-closed">펼쳐보기</span><span class="when-open">접기</span></span>
-        </summary>
-        <div class="halls-body">
-          <div class="section-head">
-            <span class="eyebrow">FUNERAL HALLS</span>
-            <h2 id="halls-title">서울 및 경기도 장례식장 안내</h2>
-            <p>24시간 상담 · 빈소 평수 및 할인 혜택 안내 (<a href="tel:16617424" class="halls-tel">1661-7424</a>)</p>
+      <div class="halls-shell">
+        <div class="halls-head">
+          <span class="eyebrow">FUNERAL HALLS · 24H DISPATCH</span>
+          <h2 id="halls-title">서울 · 경기 243곳 장례식장 <span class="halls-title-gold">24시간 출동·진행 안내</span></h2>
+          <p class="halls-lead">나래의전은 가입비·월 납입금 없는 <strong>100% 후불제 상조회사</strong>로, 아래 <strong>서울특별시 59곳 · 경기도 184곳(총 243곳)</strong> 모든 장례식장에 <strong>국가공인 장례지도사가 24시간 즉시 출동</strong>해 빈소 진행, 무빈소 장례(99만원~), 입관·발인, 화장장 무료 예약 대행까지 직접 수행합니다. 긴급 상담은 24시간 <a href="tel:16617424" class="halls-tel">1661-7424</a>로 전화 주세요.</p>
+          <ul class="halls-service" aria-label="주요 수행 업무">
+            <li>24시간 즉시 출동</li>
+            <li>빈소 진행 · 입관 · 발인</li>
+            <li>무빈소 장례 99만원~</li>
+            <li>화장장 무료 예약 대행</li>
+          </ul>
+          <div class="halls-stats" aria-label="서울·경기 장례식장 등록 현황">
+            <div class="halls-stat"><strong>59곳</strong><span>서울특별시<br />24개 자치구</span></div>
+            <div class="halls-stat"><strong>184곳</strong><span>경기도<br />30개 시·군</span></div>
+            <div class="halls-stat halls-stat--total"><strong>243곳</strong><span>서울·경기 총계<br />24시간 출동</span></div>
           </div>
+          <div class="halls-cta">
+            <a href="tel:16617424" class="btn-gold">24시간 전화 상담 · 1661-7424</a>
+            <a href="#consult" class="halls-cta-sub">온라인 무료 상담 신청 →</a>
+          </div>
+        </div>
 
+        <div class="halls-tools">
+          <div class="halls-search-box">
+            <svg class="halls-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <label for="hallsSearch" class="halls-sr-only">장례식장 이름 또는 지역 검색</label>
+            <input id="hallsSearch" class="halls-search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="장례식장 이름 또는 지역 검색 (예: 서울아산, 더조은, 의정부)" />
+            <button type="button" id="hallsSearchClear" class="halls-search-clear" hidden aria-label="검색어 지우기">✕</button>
+          </div>
+          <p class="halls-search-meta" aria-live="polite"><span id="hallsSearchCount">전체 243곳 · 이름이나 지역명을 입력해 보세요</span></p>
+        </div>
+
+        <div id="hallsEmpty" class="halls-empty" hidden>찾으시는 장례식장이 목록에 없어도 전국 모든 곳 출동 가능합니다 · <a href="tel:16617424" class="halls-tel">1661-7424</a></div>
+
+        <div class="halls-group" data-region="서울특별시">
           <h3 class="halls-group-title">서울특별시 <small>24개 자치구 · 59곳</small></h3>
           <div class="halls-grid halls-grid-3">
             <article class="halls-card halls-card--district">
@@ -2272,7 +2452,9 @@
               </ul>
             </article>
           </div>
+        </div>
 
+        <div class="halls-group" data-region="경기도">
           <h3 class="halls-group-title">경기도 <small>30개 시·군 · 184곳</small></h3>
           <div class="halls-grid halls-grid-3">
             <article class="halls-card halls-card--district">
@@ -2730,9 +2912,10 @@
             </article>
           </div>
 
-          <p class="halls-note">※ 본 안내의 장례식장은 나래의전과 공식 제휴·직영 관계가 아닌, 출동 및 장례 진행 지원이 가능한 시설 안내입니다. 목록 외 전국 모든 장례식장에서도 24시간 진행 및 화장장 무료 예약 대행이 가능합니다.<br />※ 서울·경기도 장례식장 목록은 보건복지부 e하늘 장사정보시스템 등록 현황(2026-12-29 기준)을 기준으로 정리했습니다. (경기도 과천시는 등록된 장례식장이 없습니다.)</p>
         </div>
-      </details>
+
+        <p class="halls-note">※ 본 안내의 장례식장은 나래의전과 공식 제휴·직영 관계가 아닌, 출동 및 장례 진행 지원이 가능한 시설 안내입니다. 목록 외 전국 모든 장례식장에서도 24시간 진행 및 화장장 무료 예약 대행이 가능합니다.<br />※ 서울·경기도 장례식장 목록은 보건복지부 e하늘 장사정보시스템 등록 현황(2026-12-29 기준)을 기준으로 정리했습니다. (경기도 과천시는 등록된 장례식장이 없습니다.)</p>
+      </div>
     </div>
   </section>
 
@@ -3422,11 +3605,9 @@
       document.getElementById("successBox").classList.remove("show");
     }
 
-    // Open the funeral halls accordion when arriving via #halls (e.g. ad review link)
+    // Scroll to the funeral halls section when arriving via #halls (e.g. ad review link)
     function syncHallsFromHash() {
       if (location.hash !== "#halls") return;
-      const hallsDetails = document.getElementById("hallsDetails");
-      if (hallsDetails && !hallsDetails.open) hallsDetails.open = true;
       const hallsSection = document.getElementById("halls");
       if (hallsSection) {
         requestAnimationFrame(function () {
@@ -3436,6 +3617,96 @@
     }
     window.addEventListener("hashchange", syncHallsFromHash);
     syncHallsFromHash();
+
+    // Funeral halls live search filter. All 243 halls stay in the static HTML; this only shows/hides.
+    (function () {
+      const input = document.getElementById("hallsSearch");
+      if (!input) return;
+      const clearBtn = document.getElementById("hallsSearchClear");
+      const countEl = document.getElementById("hallsSearchCount");
+      const emptyEl = document.getElementById("hallsEmpty");
+      const groups = Array.prototype.slice.call(document.querySelectorAll("#halls .halls-group"));
+      const total = document.querySelectorAll("#halls .halls-list li").length;
+      const normalize = function (text) {
+        return (text || "").replace(/\s+/g, "").toLowerCase();
+      };
+
+      document.querySelectorAll("#halls .halls-list li").forEach(function (li) {
+        li.dataset.hall = normalize(li.textContent);
+      });
+
+      groups.forEach(function (group) {
+        const region = normalize(group.dataset.region || "");
+        group.dataset.regionShort = region.replace(/(특별시|광역시|도)$/, "");
+        group.querySelectorAll(".halls-card--district").forEach(function (card) {
+          const heading = card.querySelector("h4");
+          const badge = card.querySelector(".halls-count");
+          card.dataset.district = normalize(heading ? heading.textContent : "");
+          if (badge) card.dataset.badge = badge.textContent.trim();
+        });
+      });
+
+      function applyFilter() {
+        const query = normalize(input.value);
+        let matched = 0;
+
+        groups.forEach(function (group) {
+          const region = normalize(group.dataset.region || "");
+          const regionShort = group.dataset.regionShort || "";
+          let visibleCards = 0;
+
+          group.querySelectorAll(".halls-card--district").forEach(function (card) {
+            const district = card.dataset.district || "";
+            const items = Array.prototype.slice.call(card.querySelectorAll(".halls-list li"));
+            const districtHit = !!query && (
+              district.indexOf(query) !== -1 ||
+              region.indexOf(query) !== -1 ||
+              regionShort.indexOf(query) !== -1
+            );
+            let visibleItems = 0;
+
+            items.forEach(function (li) {
+              const show = !query || districtHit || (li.dataset.hall || "").indexOf(query) !== -1;
+              li.hidden = !show;
+              if (show) visibleItems += 1;
+            });
+
+            card.hidden = visibleItems === 0;
+            if (visibleItems > 0) visibleCards += 1;
+            matched += visibleItems;
+
+            const badge = card.querySelector(".halls-count");
+            if (badge) {
+              if (!query || visibleItems === items.length) {
+                badge.textContent = card.dataset.badge || (visibleItems + "곳");
+              } else {
+                badge.textContent = visibleItems + "곳 / " + items.length + "곳";
+              }
+            }
+          });
+
+          group.hidden = visibleCards === 0;
+        });
+
+        if (clearBtn) clearBtn.hidden = input.value.length === 0;
+        if (emptyEl) emptyEl.hidden = !query || matched > 0;
+        if (countEl) {
+          countEl.textContent = query
+            ? "검색 결과 " + matched + "곳 (전체 " + total + "곳 중)"
+            : "전체 " + total + "곳 · 이름이나 지역명을 입력해 보세요";
+        }
+      }
+
+      input.addEventListener("input", applyFilter);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          input.value = "";
+          applyFilter();
+          input.focus();
+        });
+      }
+      applyFilter();
+    })();
   </script>
 </body>
 </html>
