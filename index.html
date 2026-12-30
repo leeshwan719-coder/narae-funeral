@@ -192,6 +192,10 @@
       word-break: keep-all;
     }
 
+    .hero p .hero-keep {
+      white-space: nowrap;
+    }
+
     @media (max-width: 640px) {
       .hero {
         padding: 36px 14px 44px;
@@ -243,6 +247,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-actions a {
+        width: 100%;
+      }
     }
 
     /* Section common */
@@ -1711,7 +1726,7 @@
     <div class="hero-inner">
       <span class="eyebrow">NARAE FUNERAL SERVICE</span>
       <h1>가입비 0원 · 월 납입 0원,<br /><span class="hero-gold">무빈소 99만원부터</span></h1>
-      <p>장례를 마친 뒤, 쓰신 만큼만 정산하는 후불제 상조 나래의전<br />미사용 용품 100% 페이백 · 국가공인 지도사 전담</p>
+      <p>장례를 마친 뒤, 쓰신 만큼만 정산하는 <span class="hero-keep">후불제 상조 나래의전</span><br />미사용 용품 100% 페이백 · <span class="hero-keep">국가공인 지도사 전담</span></p>
       <div class="hero-actions">
         <a href="tel:16617424" class="btn-gold">1661-7424 바로 연결</a>
         <a href="#consult" class="btn-outline-light">무료 사전 상담</a>
