@@ -779,7 +779,7 @@
       font-size: 0.8rem;
     }
 
-    /* Modal */
+    /* Modal (z-index 970: above the floating KakaoTalk button at 950 and the mobile bottom nav at 900) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -787,7 +787,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 950;
+      z-index: 970;
       padding: 0;
     }
 
@@ -2961,6 +2961,74 @@
       }
     }
 
+    /* ===== Floating KakaoTalk consult button (fixed on scroll) ===== */
+    .kakao-float-btn {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: #FEE500;
+      color: #3A1D1D;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(35, 32, 27, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .kakao-float-btn:hover {
+      background: #f7dd00;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(35, 32, 27, 0.28);
+    }
+
+    .kakao-float-btn:active {
+      background: #f1d600;
+      transform: translateY(0);
+      box-shadow: 0 4px 14px rgba(35, 32, 27, 0.24);
+    }
+
+    .kakao-float-btn:focus-visible {
+      outline: 3px solid #9e8254;
+      outline-offset: 3px;
+    }
+
+    .kakao-float-btn svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .kakao-float-btn {
+        right: 16px;
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+      }
+
+      .kakao-float-btn svg {
+        width: 27px;
+        height: 27px;
+      }
+
+      .kakao-float-btn .kakao-float-label {
+        display: none;
+      }
+    }
+
     /* ===== Mobile bottom fixed nav ===== */
     .mobile-bottom-nav {
       display: none;
@@ -4370,6 +4438,15 @@
       <div>Copyright © 나래의전. All Rights Reserved.</div>
     </div>
   </footer>
+
+  <!-- Floating KakaoTalk consult button (always visible while scrolling) -->
+  <a href="https://pf.kakao.com/_HDDkX/chat" target="_blank" rel="noopener noreferrer" class="kakao-float-btn" aria-label="카카오톡 1:1 상담">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3.2C6.4 3.2 1.9 6.75 1.9 11.1c0 2.78 1.82 5.23 4.63 6.77-.22 1.3-.82 2.82-1.88 3.98-.13.15-.02.38.19.34 2.03-.42 3.77-1.32 4.95-2.1.72.12 1.47.19 2.21.19 5.6 0 10.1-3.55 10.1-7.9S17.6 3.2 12 3.2Z" fill="#3A1D1D"/>
+      <text x="12" y="13.5" text-anchor="middle" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="5.4" font-weight="800" letter-spacing="-0.15" fill="#FEE500">TALK</text>
+    </svg>
+    <span class="kakao-float-label">카톡 상담</span>
+  </a>
 
   <!-- Mobile bottom fixed nav (mobile only, <= 768px) -->
   <nav class="mobile-bottom-nav" aria-label="빠른 메뉴">
