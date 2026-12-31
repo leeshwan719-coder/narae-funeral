@@ -4391,9 +4391,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8"/><path d="M8.5 11h.01"/><path d="M12 11h.01"/><path d="M15.5 11h.01"/><path d="M8.5 14h.01"/><path d="M12 14h.01"/><path d="M15.5 14h.01"/><path d="M8.5 17h.01"/><path d="M12 17h.01"/><path d="M15.5 17h.01"/></svg>
       <span>비용계산</span>
     </a>
-    <a href="#products" class="nav-item" data-nav-target="products">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
-      <span>상품</span>
+    <a href="#consult" class="nav-item" data-nav-target="consult">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8.2L4 22l1.1-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01"/><path d="M12 11.5h.01"/><path d="M15.5 11.5h.01"/></svg>
+      <span>상담신청</span>
     </a>
   </nav>
 
@@ -5617,7 +5617,7 @@
       var nav = document.querySelector(".mobile-bottom-nav");
       if (!nav) return;
       var items = Array.prototype.slice.call(nav.querySelectorAll(".nav-item"));
-      var targets = ["products", "calculator", "process", "halls"]
+      var targets = ["calculator", "process", "consult", "halls"]
         .map(function (id) { return document.getElementById(id); })
         .filter(Boolean);
       var ticking = false;
