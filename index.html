@@ -3643,7 +3643,7 @@
         </form>
 
         <div id="successBox" class="success-box">
-          <h3>상담 신청이 접수되었습니다 (시안 테스트)</h3>
+          <h3>상담 신청이 접수되었습니다</h3>
           <p id="successSummary"></p>
           <button type="button" class="btn-gold" onclick="resetForm()">다시 입력하기</button>
         </div>
@@ -4860,6 +4860,61 @@
       });
     }
 
+    // ── 즉시 알림(ntfy) 전송 ──────────────────────────────────────────────
+    // Cloudflare Worker의 공용 출구 IP는 ntfy.sh 무료 한도(IP 기준)에 자주 걸려
+    // Worker 경유 ntfy가 누락된다. Worker 응답의 ntfy 결과가 true가 아니면
+    // 방문자 브라우저에서 ntfy.sh로 직접 JSON POST 해 알림을 100% 보낸다.
+    const NTFY_TOPIC = "narae-alert-bdbb5a605353";
+    const NTFY_DIRECT_TIMEOUT_MS = 8000;
+    const WORKER_TIMEOUT_MS = 8000;
+
+    async function postNtfyDirect(payload) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), NTFY_DIRECT_TIMEOUT_MS);
+      try {
+        const res = await fetch("https://ntfy.sh", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({ topic: NTFY_TOPIC, ...payload }),
+          signal: ctrl.signal
+        });
+        if (!res.ok) console.warn("[ntfy] direct post failed:", res.status);
+        return res.ok;
+      } catch (err) {
+        console.warn("[ntfy] direct post error:", err);
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Worker(카톡 나와의 채팅 + ntfy) 호출. 응답 JSON의 ntfy 필드(true/false)를 돌려주고,
+    // 호출 실패·타임아웃·필드 없음이면 null을 돌려준다.
+    async function postWorkerNotify(payload) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), WORKER_TIMEOUT_MS);
+      try {
+        const res = await fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        let body = null;
+        try {
+          body = await res.json();
+        } catch (_) {}
+        console.warn("[notify] worker response:", res.status, body);
+        if (body && typeof body.ntfy === "boolean") return body.ntfy;
+        return null;
+      } catch (err) {
+        console.warn("[notify] worker call failed:", err);
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function submitReview(e) {
       e.preventDefault();
       const author = document.getElementById("reviewAuthor").value.trim();
@@ -4873,39 +4928,59 @@
       btn.textContent = "접수 중...";
 
       let sentLive = false;
-      try {
-        const [mailRes] = await Promise.allSettled([
-          fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              _subject: `[나래의전 이용후기 승인요청] ${author} (${region}) - ${product} · ${rating}점`,
-              구분: "이용후기 승인요청",
-              작성자: author,
-              지역: region,
-              이용상품: product,
-              만족도: `${rating}점 / 5점`,
-              후기내용: content
-            })
-          }),
-          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              kind: "review",
-              author,
-              region,
-              product,
-              rating,
-              content
-            })
-          })
-        ]);
-        if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
-      } catch (_) {}
+      const mailTask = fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `[나래의전 이용후기 승인요청] ${author} (${region}) - ${product} · ${rating}점`,
+          구분: "이용후기 승인요청",
+          작성자: author,
+          지역: region,
+          이용상품: product,
+          만족도: `${rating}점 / 5점`,
+          후기내용: content
+        })
+      })
+        .then((r) => {
+          sentLive = r.ok;
+          return r.ok;
+        })
+        .catch(() => false);
+
+      const [workerNtfy] = await Promise.all([
+        postWorkerNotify({
+          kind: "review",
+          author,
+          region,
+          product,
+          rating,
+          content
+        }),
+        mailTask
+      ]);
+
+      if (workerNtfy !== true) {
+        // ntfy 토픽 이름은 공개 JS에 들어가 누구든 구독할 수 있으므로,
+        // 여기서는 고객 개인정보(전체 성함·연락처·후기 원문)를 절대 넣지 않는다.
+        // 전체 내용은 비공개 Worker가 보내는 카카오톡 '나와의 채팅'에서 확인한다.
+        const ntfyOk = await postNtfyDirect({
+          title: `나래의전 이용후기: ${region} · ${rating}점`,
+          message: [
+            "새 이용후기가 접수되었습니다.",
+            `지역: ${region || "-"}`,
+            `상품: ${product || "-"}`,
+            `별점: ${rating}점`,
+            "※ 작성자·후기 내용은 카카오톡 '나와의 채팅'에서 바로 확인하세요."
+          ].join("\n"),
+          priority: 4,
+          tags: ["memo", "star"],
+          click: "https://naraefuneral.co.kr"
+        });
+        console.warn("[review] Worker ntfy 미확인 → 브라우저 직접 ntfy:", ntfyOk ? "성공" : "실패");
+      }
 
       btn.disabled = false;
       btn.textContent = origText;
@@ -5096,49 +5171,67 @@
       btn.disabled = true;
       btn.textContent = "접수 중...";
 
-      let sentLive = false;
-      try {
-        const [mailRes] = await Promise.allSettled([
-          fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              _subject: `[나래의전 상담신청] ${data.name} (${data.region}) - ${data.product}`,
-              성함: data.name,
-              연락처: data.phone,
-              지역: data.region,
-              문의유형: data.type,
-              관심상품: data.product,
-              상담가능시간: data.time
-            })
-          }),
-          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              kind: "consult",
-              name: data.name,
-              phone: data.phone,
-              region: data.region,
-              product: data.product,
-              consultType: data.type,
-              consultTime: data.time
-            })
-          })
-        ]);
-        if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
-      } catch (_) {}
+      // 1) 메일(FormSubmit)·Worker(카톡+ntfy)를 동시에 전송. 메일 실패는 고객 화면에 표시하지 않는다.
+      const mailTask = fetch("https://formsubmit.co/ajax/leeshwan7@naver.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `[나래의전 상담신청] ${data.name} (${data.region}) - ${data.product}`,
+          성함: data.name,
+          연락처: data.phone,
+          지역: data.region,
+          문의유형: data.type,
+          관심상품: data.product,
+          상담가능시간: data.time
+        })
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
+
+      const [mailOk, workerNtfy] = await Promise.all([
+        mailTask,
+        postWorkerNotify({
+          kind: "consult",
+          name: data.name,
+          phone: data.phone,
+          region: data.region,
+          product: data.product,
+          consultType: data.type,
+          consultTime: data.time
+        })
+      ]);
+      if (!mailOk) console.warn("[consult] FormSubmit 메일 전송 실패 (고객 화면에는 표시하지 않음)");
+
+      // 2) Worker가 ntfy 성공(true)을 확인해 주지 못하면 브라우저에서 ntfy.sh로 직접 전송
+      //    ntfy 토픽 이름은 공개 JS에 들어가 누구든 구독할 수 있으므로,
+      //    여기서는 고객 개인정보(전체 성함·연락처)를 절대 넣지 않는다(마스킹만).
+      //    전체 성함·연락처는 비공개 Worker가 보내는 카카오톡 '나와의 채팅'에서 확인한다.
+      if (workerNtfy !== true) {
+        const productShort = data.product.replace(/\s*\([^)]*\)\s*$/, "").trim() || data.product;
+        const ntfyOk = await postNtfyDirect({
+          title: `나래의전 상담신청: ${data.region} · ${productShort}`,
+          message: [
+            "새 상담이 접수되었습니다.",
+            `지역: ${data.region}`,
+            `상품: ${data.product}`,
+            `희망시간: ${data.time}`,
+            "※ 상세 성함·연락처는 카카오톡 '나와의 채팅'에서 바로 확인하세요."
+          ].join("\n"),
+          priority: 4,
+          tags: ["rotating_light", "telephone_receiver"],
+          click: "https://naraefuneral.co.kr"
+        });
+        console.warn("[consult] Worker ntfy 미확인 → 브라우저 직접 ntfy:", ntfyOk ? "성공" : "실패");
+      }
 
       btn.disabled = false;
       btn.textContent = origText;
 
       document.getElementById("consultForm").style.display = "none";
-      document.querySelector("#successBox h3").textContent = sentLive
-        ? "상담 신청이 접수되었습니다"
-        : "상담 신청이 접수되었습니다 (시안 테스트)";
+      document.querySelector("#successBox h3").textContent = "상담 신청이 접수되었습니다";
       document.getElementById("successSummary").textContent =
         `${data.name}님 (${data.region}) · ${data.product} · ${data.time}`;
       document.getElementById("successBox").classList.add("show");
