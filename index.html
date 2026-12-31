@@ -3198,6 +3198,14 @@
       }
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18663613042"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18663613042');
+  </script>
 </head>
 <body>
 
@@ -5150,6 +5158,11 @@
       document.getElementById("successSummary").textContent =
         `${data.name}님 (${data.region}) · ${data.product} · ${data.time}`;
       document.getElementById("successBox").classList.add("show");
+
+      // Google Ads 전환: 상담 신청 완료
+      if (typeof gtag === "function") {
+        gtag("event", "conversion", { send_to: "AW-18663613042/QT0KCJDV_tgdEPLEwMNF", value: 1.0, currency: "KRW" });
+      }
     }
 
     function resetForm() {
@@ -5734,6 +5747,18 @@
       window.addEventListener("resize", updateActive);
       updateActive();
     })();
+
+    // ===== Google Ads conversions: phone & KakaoTalk click =====
+    document.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link || typeof gtag !== "function") return;
+      var href = link.getAttribute("href") || "";
+      if (href.indexOf("tel:") === 0) {
+        gtag("event", "conversion", { send_to: "AW-18663613042/wjAcCMbs-dgdEPLEwMNF", value: 1.0, currency: "KRW" });
+      } else if (href.indexOf("pf.kakao.com") !== -1) {
+        gtag("event", "conversion", { send_to: "AW-18663613042/zRm_CMns-dgdEPLEwMNF", value: 1.0, currency: "KRW" });
+      }
+    });
   </script>
 </body>
 </html>
