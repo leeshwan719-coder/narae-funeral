@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>light-only harness</title>
+<style>
+  html,body{margin:0;padding:12px;background:#333;}
+  #f{display:block;border:0;background:#fff;}
+</style></head>
+<body>
+<iframe id="f" style="color-scheme: dark;" src="" title="live site"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  f.width = p.get('w') || '390';
+  f.height = p.get('h') || '844';
+  f.src = p.get('src') || 'https://naraefuneral.co.kr/';
+  // same-origin probe: confirms this browser propagates color-scheme: dark
+  // from the iframe element to the embedded document's prefers-color-scheme
+  var probe = document.createElement('iframe');
+  probe.style.cssText = 'color-scheme: dark; width:0; height:0; border:0; position:absolute;';
+  probe.setAttribute('title', 'probe');
+  probe.srcdoc = '<script>parent.postMessage({probe: matchMedia("(prefers-color-scheme: dark)").matches, light: matchMedia("(prefers-color-scheme: light)").matches, cs: getComputedStyle(document.documentElement).colorScheme}, "*")<\/script>';
+  window.addEventListener('message', function (e) {
+    if (e.data && typeof e.data.probe !== 'undefined') {
+      document.title = 'probe dark=' + e.data.probe + ' light=' + e.data.light;
+      window.__probe = e.data;
+    }
+  });
+  document.body.appendChild(probe);
+</script>
+</body></html>
