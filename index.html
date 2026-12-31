@@ -4860,6 +4860,23 @@
       });
     }
 
+    // Worker(카톡 나와의 채팅 + ntfy) 호출. 느린 환경에서도 조기 중단되지 않도록
+    // 20초까지 기다린다(ntfy.sh가 느릴 때 Worker 응답이 10~20초 걸릴 수 있음).
+    async function fetchNotifyWorker(payload) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        return await fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function submitReview(e) {
       e.preventDefault();
       const author = document.getElementById("reviewAuthor").value.trim();
@@ -4891,17 +4908,13 @@
               후기내용: content
             })
           }),
-          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              kind: "review",
-              author,
-              region,
-              product,
-              rating,
-              content
-            })
+          fetchNotifyWorker({
+            kind: "review",
+            author,
+            region,
+            product,
+            rating,
+            content
           })
         ]);
         if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
@@ -5115,18 +5128,14 @@
               상담가능시간: data.time
             })
           }),
-          fetch("https://narae-kakao-notify.leeshwan7.workers.dev", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              kind: "consult",
-              name: data.name,
-              phone: data.phone,
-              region: data.region,
-              product: data.product,
-              consultType: data.type,
-              consultTime: data.time
-            })
+          fetchNotifyWorker({
+            kind: "consult",
+            name: data.name,
+            phone: data.phone,
+            region: data.region,
+            product: data.product,
+            consultType: data.type,
+            consultTime: data.time
           })
         ]);
         if (mailRes.status === "fulfilled" && mailRes.value.ok) sentLive = true;
