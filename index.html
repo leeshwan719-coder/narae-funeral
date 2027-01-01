@@ -3440,10 +3440,10 @@
             <h3 class="calc-receipt-title">예상 장례 비용</h3>
             <div class="calc-total-row">
               <span class="calc-total-lead">모두 합쳐 약</span>
-              <span class="calc-total" id="calcTotal">4,920,000원</span>
+              <span class="calc-total" id="calcTotal">6,460,000원</span>
             </div>
             <p class="calc-range" id="calcRange"></p>
-            <p class="calc-range-note">화장장·장지 비용은 들어 있지 않습니다.</p>
+            <p class="calc-range-note">제단꽃장식·화장장·장지 비용은 들어 있지 않습니다.</p>
 
             <div class="calc-match-box">
               <div class="calc-match-left">
@@ -3470,7 +3470,7 @@
 
               <div class="calc-rcpt-row calc-rcpt-main calc-rcpt-hall">
                 <strong>장례식장 비용</strong>
-                <strong class="calc-rcpt-amt" id="calcHallAmt">2,320,000원</strong>
+                <strong class="calc-rcpt-amt" id="calcHallAmt">3,860,000원</strong>
               </div>
               <p class="calc-rcpt-desc" id="calcHallDesc"></p>
               <p class="calc-rcpt-basis" id="calcFormula"></p>
@@ -3501,8 +3501,8 @@
         </div>
       </div>
 
-      <p class="calc-note">※ <a href="https://www.15774129.go.kr/" target="_blank" rel="noopener">보건복지부 e하늘 공개가격</a>(2026-11-17 기준 · 공공누리 제1유형) 참고치이며, 실제 비용은 선택하신 장례식장·식대·화장장 사용료에 따라 달라집니다.</p>
-      <p class="calc-note">※ 나래의전 정찰제 5단계 상품(무빈소 99만원 · 가족형 190만원 · 일반형 260만원 · 고급형 350만원 · 최고급형 490만원)과 실제 공개가격 중앙값으로 계산한 참고 금액입니다.</p>
+      <p class="calc-note">※ <a href="https://www.15774129.go.kr/" target="_blank" rel="noopener">보건복지부 e하늘 공개가격</a>(2026-11-17 기준 · 공공누리 제1유형)의 빈소·안치·염습 중앙값과 식대 1인 2만원 기준(밥·국·반찬·수육·음료 포함 참고치)으로 계산한 참고 금액입니다. 실제 비용은 선택하신 장례식장·식대·화장장 사용료에 따라 달라지며, 제단꽃장식·화장장·장지 비용은 들어 있지 않습니다.</p>
+      <p class="calc-note">※ 나래의전 정찰제 5단계 상품(무빈소 99만원 · 가족형 190만원 · 일반형 260만원 · 고급형 350만원 · 최고급형 490만원)과 e하늘 공개가격 중앙값·식대 참고치로 계산한 참고 금액입니다.</p>
     </div>
   </section>
 
@@ -5297,6 +5297,8 @@
       premium: { name: "고급형", short: "고급형", badge: "고급형 추천", price: 3500000, label: "350만원", selectVal: "고급형 (350만원)", idx: 3 },
       top: { name: "최고급형", short: "최고급형", badge: "최고급형 추천", price: 4900000, label: "490만원", selectVal: "최고급형 (490만원)", idx: 4 }
     };
+    // 식대 참고치: 1인 2만원(밥·국·반찬·수육·음료 포함)
+    var REAL_MEAL_PER_PERSON = 20000;
     var calcState = { region: "경기", type: "일반장", guests: "g100" };
     var calcAnim = { raf: 0, timers: [], running: false };
     var calcHallFilter = "";
@@ -5348,7 +5350,7 @@
       var binso = (s.medBinsoMin || 0) * binsoDays;
       var anzhi = (s.medAnzhiDay || 0) * anzhiDays;
       var yeom = s.medYeom || 0;
-      var mealEach = s.medMealPerPerson || 0;
+      var mealEach = REAL_MEAL_PER_PERSON;
       var meal = mealEach * guests;
       var hall = Math.round((binso + anzhi + yeom + meal) / 10000) * 10000;
       return {
@@ -5390,7 +5392,7 @@
         var yeom = r[6] != null ? r[6] : (s.medYeom || 0);
         var binso = q.binsoDays ? bMin * q.binsoDays : 0;
         var anzhi = aDay * q.anzhiDays;
-        var meal = q.guests ? (s.medMealPerPerson || 0) * q.guests : 0;
+        var meal = q.guests ? REAL_MEAL_PER_PERSON * q.guests : 0;
         hall.push(binso + anzhi + yeom + meal);
       }
       hall.sort(function (a, b) { return a - b; });
@@ -5459,7 +5461,6 @@
 
     function renderCalcResult() {
       var q = getCalcQuote();
-      var s = q.stats;
       var scope = calcScopeName();
       var spread = calcHallSpread(q);
 
@@ -5497,27 +5498,24 @@
       var descEl = document.getElementById("calcHallDesc");
       if (descEl) {
         var itemsText = q.guests
-          ? "빈소·안치·염습·식대를 더했고"
+          ? "빈소·안치·염습·식대(1인 2만원 기준)를 더했고"
           : "빈소 없이 안치·염습 실비를 더했고";
         descEl.textContent = scope + " 장례식장 " + spread.count + "곳의 중간값입니다. " + itemsText +
           ", 장례식장에 따라 " + spread.p25.toLocaleString("ko-KR") + "원~" + spread.p75.toLocaleString("ko-KR") + "원입니다.";
       }
 
-      var mealPct = s.total ? Math.round((s.withMealPerPerson / s.total) * 100) : 0;
       var formulaEl = document.getElementById("calcFormula");
       if (formulaEl) {
         var parts = [];
         if (q.binsoDays) parts.push("빈소 " + q.binsoDays + "일");
         parts.push("안치 " + q.anzhiDays + "일");
         parts.push("염습·입관 1회");
-        if (q.guests) parts.push("식대 " + q.guests + "명");
-        var text = "계산 기준 · " + scope + " 공개가격 중앙값으로 " + parts.join(" + ") + ". ";
+        var hallText = parts.join(" + ") + " = " + scope + " 공개가격 중앙값(e하늘 2026-11-17 기준)";
         if (q.guests) {
-          text += "밥·국 1인 단가가 함께 공개된 곳은 " + s.withMealPerPerson + "곳(" + mealPct + "%)이며, 식대가 공개되지 않은 곳은 " + scope + " 1인 식대 중앙값으로 추정했습니다.";
+          formulaEl.textContent = "계산 기준 · 빈소·안치·염습(" + hallText + "). 식대 " + q.guests + "명 = 1인 2만원 기준(밥·국·반찬·수육·음료 포함 참고치).";
         } else {
-          text += "무빈소는 빈소·식대 없이 안치·염습 최소 실비만 반영했습니다.";
+          formulaEl.textContent = "계산 기준 · " + hallText + ". 무빈소는 빈소·식대 없이 안치·염습 최소 실비만 반영했습니다.";
         }
-        formulaEl.textContent = text;
       }
 
       var tierEl = document.getElementById("calcTierNote");
