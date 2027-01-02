@@ -572,6 +572,83 @@
       cursor: pointer;
     }
 
+    /* 6th card: custom consult (gold on charcoal) */
+    #products .product-card--consult {
+      text-decoration: none;
+      color: inherit;
+      background-color: #1b1b19;
+      background-image: radial-gradient(120% 95% at 50% 0%, rgba(154, 123, 62, 0.42) 0%, rgba(154, 123, 62, 0.14) 46%, rgba(27, 27, 25, 0) 76%);
+      border: 1.5px solid #9a7b3e;
+      box-shadow: 0 10px 26px rgba(154, 123, 62, 0.22), inset 0 0 0 1px rgba(226, 199, 148, 0.10);
+    }
+
+    #products .product-card--consult:hover {
+      box-shadow: 0 14px 30px rgba(154, 123, 62, 0.30), inset 0 0 0 1px rgba(226, 199, 148, 0.10);
+    }
+
+    #products .product-card--consult:focus-visible {
+      outline: 3px solid #d4b98c;
+      outline-offset: 3px;
+    }
+
+    #products .product-card--consult .product-glass {
+      background: rgba(24, 22, 18, 0.72);
+      border-color: rgba(212, 185, 140, 0.52);
+      padding: 15px 12px 16px;
+    }
+
+    #products .product-card--consult .product-brand-eyebrow {
+      color: #d4b98c;
+      margin-bottom: 6px;
+      letter-spacing: 0.22em;
+    }
+
+    #products .product-card--consult .product-headline {
+      font-size: 1.1rem;
+      color: #f6efe2;
+    }
+
+    #products .consult-phone {
+      font-family: "Hahmlet", "Noto Serif CJK KR", serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #e3c487;
+      letter-spacing: 0.01em;
+      margin-top: 7px;
+    }
+
+    #products .consult-sub {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #d4b98c;
+      margin-top: 1px;
+      letter-spacing: 0.02em;
+    }
+
+    #products .consult-cta {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #b39456 0%, #9a7b3e 100%);
+      border: 1px solid rgba(255, 244, 224, 0.28);
+      color: #fffdf8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    #products .consult-cta span { font-size: 0.9rem; }
+
     .product-tier {
       font-size: 0.78rem;
       letter-spacing: 0.12em;
@@ -3219,6 +3296,11 @@
     gtag('js', new Date());
     gtag('config', 'AW-18663613042');
   </script>
+  <link rel="preload" as="image" href="flower-card.png" />
+  <link rel="preload" as="image" href="flower-card-2.png" />
+  <link rel="preload" as="image" href="flower-card-3.png" />
+  <link rel="preload" as="image" href="flower-card-4.png" />
+  <link rel="preload" as="image" href="flower-card-5.png" />
 </head>
 <body>
 
@@ -3333,6 +3415,16 @@
           </div>
           <button type="button" class="product-plus" aria-label="최고급형 상세 구성 보기">+</button>
         </article>
+
+        <a href="#consult" class="product-card product-card--consult" aria-label="나래의전 맞춤 상담 1661-7424 · 24시간 무료 상담 신청으로 이동">
+          <div class="product-glass">
+            <div class="product-brand-eyebrow">NARAE CONSULT</div>
+            <h3 class="product-headline">나래의전 맞춤 상담</h3>
+            <div class="consult-phone">1661-7424</div>
+            <div class="consult-sub">24시간 무료 상담</div>
+          </div>
+          <span class="consult-cta">상담 <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </div>
   </section>
